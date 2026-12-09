@@ -5,7 +5,7 @@
 
 ## 사용법
 
-- 웹에서 바로 쓰기: <https://giduklee.github.io/hangul-python/>
+- 웹에서 바로 쓰기: <https://giduklee.github.io/Hangul-python/>
 - 내려받아 쓰기: [index.html](index.html) 파일 하나만 저장하면 인터넷 없이도 열립니다.
 - 편집기 왼쪽에 한글 코드를 쓰고 **실행** 을 누르면 오른쪽에 결과가 나옵니다.
 - **파이썬 보기** 로 한글 코드가 바뀐 파이썬 코드를 확인할 수 있습니다.
