@@ -1,0 +1,3262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4ecdb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120e" media="(prefers-color-scheme: dark)">
+<title>한글 파이썬 — 한글로 짜는 파이썬, 브라우저에서 바로 실행</title>
+<meta name="description" content="출력·만약·반복처럼 한글로 코드를 쓰면 파이썬으로 바뀌어 브라우저 안에서 바로 실행됩니다. 설치도 로그인도 없이 이 파일 하나로 돌아갑니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한글 파이썬 — 한글로 짜는 파이썬">
+<meta property="og:description" content="출력·만약·반복처럼 한글로 써도 파이썬이 됩니다. 브라우저에서 바로 실행되고, 바뀐 파이썬 코드도 볼 수 있습니다.">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --f-body:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+    --f-code:'D2Coding','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,'Nanum Gothic Coding',monospace;
+    --paper:#f4ecdb;
+    --paper2:#fffdf6;
+    --ink:#241f17;
+    --ink2:#75674f;
+    --rule:#e3d7bc;
+    --rule2:#efe6d1;
+    --seal:#bf3b2b;
+    --seal2:#93291c;
+    --jade:#2f6d5c;
+    --jade2:#1f4f42;
+    --board:#1d3930;
+    --chalk:#ece7d6;
+    --mark:#bc3a28;
+    --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 18px 30px -26px rgba(60,40,15,.75);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14110d;
+      --paper2:#1d1a14;
+      --ink:#f1e8d6;
+      --ink2:#a3947b;
+      --rule:#342c21;
+      --rule2:#2a231a;
+      --seal:#e0553f;
+      --seal2:#a83a28;
+      --jade:#83cdb4;
+      --jade2:#5aa38c;
+      --board:#0e231b;
+      --chalk:#dfe8da;
+      --mark:#e2705c;
+      --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 18px 30px -26px rgba(0,0,0,.95);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;max-width:100%}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 480px at 6% -10%, rgba(191,59,43,.06), transparent 60%),
+      radial-gradient(820px 460px at 104% 2%, rgba(47,109,92,.08), transparent 62%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--f-body);
+    line-height:1.6;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  ::selection{background:rgba(191,59,43,.18)}
+  .skip{
+    position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper2);
+    padding:10px 14px;border-radius:0 0 10px 0;z-index:99;
+  }
+  .skip:focus{left:0}
+
+  /* ── 머리 ─────────────────────────────── */
+  .hero{max-width:1120px;margin:0 auto;padding:26px 18px 6px}
+  .hero__top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2)}
+  .seal{
+    width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(155deg,var(--seal),var(--seal2));color:#fff4ea;
+    font:700 17px/1 var(--f-body);letter-spacing:.02em;
+    box-shadow:0 6px 14px -10px rgba(150,40,20,.95), inset 0 1px 0 rgba(255,255,255,.3);
+    transform:rotate(-2deg);
+  }
+  .brand{font-weight:700;color:var(--ink);letter-spacing:.01em}
+  .brand em{font-style:normal;font-weight:400;color:var(--ink2);font-family:var(--f-code);font-size:12px;margin-left:4px}
+  .ver{margin-left:auto;font:11px/1 var(--f-code);color:var(--ink2);border:1px solid var(--rule);
+    border-radius:999px;padding:6px 9px;background:var(--paper2);letter-spacing:.05em}
+
+  h1{
+    margin:18px 0 0;font-size:clamp(30px,6vw,44px);line-height:1.18;letter-spacing:-.025em;font-weight:800;
+  }
+  h1 span{color:var(--seal)}
+  .lead{margin:12px 0 0;max-width:36em;font-size:clamp(14.5px,1.6vw,17px);color:var(--ink2)}
+  .lead b{color:var(--ink);font-weight:700}
+  .facts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+  .facts li{
+    font-size:12px;color:var(--jade);background:color-mix(in srgb, var(--jade) 9%, transparent);
+    border:1px solid color-mix(in srgb, var(--jade) 26%, transparent);
+    border-radius:999px;padding:5px 10px;
+  }
+  .steps{
+    display:flex;flex-wrap:wrap;gap:10px 22px;margin:20px 0 0;padding:16px 0 0;list-style:none;
+    border-top:1px dashed var(--rule);font-size:13px;color:var(--ink2);
+  }
+  .steps li{display:flex;align-items:center;gap:8px}
+  .steps b{
+    width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:var(--ink);color:var(--paper2);font-size:11.5px;font-weight:700;
+  }
+  .steps kbd{
+    font:inherit;font-size:12px;color:var(--ink);background:var(--paper2);
+    border:1px solid var(--rule);border-bottom-width:2px;border-radius:6px;padding:1px 6px;
+  }
+
+  /* ── 배치 ─────────────────────────────── */
+  .wrap{max-width:1120px;margin:22px auto 0;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+  .pane{min-width:0}
+  @media (min-width:940px){
+    .wrap{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:18px;padding:0 18px;margin-top:26px}
+    .pane--out{position:sticky;top:18px}
+    #out{max-height:min(430px,58vh)}
+  }
+
+  .card{background:var(--paper2);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+  .bar{
+    display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px dashed var(--rule);
+    font-size:11.5px;color:var(--ink2);min-height:42px;
+  }
+  .bar b{font-size:12.5px;color:var(--ink);letter-spacing:.02em}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--seal);opacity:.8;flex:none}
+  .saved{margin-left:auto;font-size:11px;color:var(--jade);opacity:0;transition:opacity .2s;white-space:nowrap}
+  .saved.on{opacity:1}
+
+  /* ── 에디터 ───────────────────────────── */
+  .editor{position:relative;min-width:0}
+  .editor::before{
+    content:"";position:absolute;left:40px;top:8px;bottom:8px;width:1px;pointer-events:none;
+    background:linear-gradient(180deg,var(--mark),rgba(188,58,40,.08));opacity:.35;
+  }
+  #code{
+    display:block;width:100%;height:clamp(232px,40vh,420px);resize:vertical;
+    border:0;outline:0;background:transparent;color:var(--ink);
+    font:16px/1.75 var(--f-code);padding:14px 14px 18px 52px;tab-size:4;
+    caret-color:var(--seal);
+  }
+  #code:focus-visible{box-shadow:inset 0 0 0 2px rgba(191,59,43,.15)}
+  #code::placeholder{color:var(--ink2);opacity:.7}
+  .gutter{
+    position:absolute;left:0;top:0;bottom:0;width:34px;padding:14px 0;
+    font:11px/1.75rem var(--f-code);color:var(--ink2);opacity:.55;
+    text-align:right;pointer-events:none;overflow:hidden;
+  }
+
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;border-top:1px dashed var(--rule);scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+  @media (min-width:940px){.chips{-webkit-mask-image:none;mask-image:none}}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;font:12.5px/1 var(--f-code);color:var(--ink);background:var(--paper);
+    border:1px solid var(--rule);border-radius:999px;padding:8px 11px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:background .12s;
+  }
+  .chip:hover{background:var(--paper2)}
+  .chip:active{transform:translateY(1px)}
+  .chip--fn{color:var(--jade);border-color:color-mix(in srgb, var(--jade) 34%, transparent)}
+  .chip--sep{color:var(--ink2);border-style:dashed}
+  @media (min-width:940px){.chips{flex-wrap:wrap;overflow:visible;row-gap:6px}}
+
+  .acts{display:flex;align-items:center;gap:8px;padding:11px 12px 13px;border-top:1px dashed var(--rule);flex-wrap:wrap}
+  .stamp{
+    flex:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    font:700 18px/1 var(--f-body);letter-spacing:.14em;text-indent:.14em;color:#fff6ec;
+    background:linear-gradient(180deg,var(--seal),var(--seal2));
+    padding:12px 22px 13px;border-radius:9px;transform:rotate(-1.2deg);
+    box-shadow:0 3px 0 var(--seal2),0 12px 20px -14px rgba(150,40,20,.95);
+    transition:transform .08s ease, box-shadow .08s ease, opacity .2s;
+  }
+  .stamp:hover{filter:brightness(1.04)}
+  .stamp:active{transform:rotate(-1.2deg) translateY(2px);box-shadow:0 1px 0 var(--seal2)}
+  .stamp[disabled]{opacity:.55;cursor:default}
+  .ghost{
+    flex:none;font:13px/1 var(--f-body);color:var(--ink);background:transparent;
+    border:1px solid var(--rule);border-radius:9px;padding:10px 12px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ghost:hover{background:var(--paper)}
+  .ghost:active{transform:translateY(1px)}
+  .ghost[aria-pressed="true"]{background:var(--ink);color:var(--paper2);border-color:var(--ink)}
+  .spacer{flex:1 1 auto;min-width:0}
+  .hint{font-size:11px;color:var(--ink2);white-space:nowrap}
+  @media (max-width:559px){.hint{display:none}}
+
+  /* ── 결과 ─────────────────────────────── */
+  .status{font-size:11.5px;color:var(--ink2);margin-left:auto;white-space:nowrap}
+  .status.ok{color:var(--jade)}
+  .status.bad{color:var(--mark)}
+  #out{
+    margin:0;padding:14px;min-height:130px;max-height:min(340px,44vh);overflow:auto;
+    font:14px/1.75 var(--f-code);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);
+  }
+  #out.ph{color:var(--ink2);font-family:var(--f-body);font-size:13px}
+  .ret{
+    margin:0;padding:9px 14px;border-top:1px dashed var(--rule);font:13px/1.5 var(--f-code);
+    color:var(--jade);background:color-mix(in srgb, var(--jade) 6%, transparent);
+    overflow-wrap:anywhere;
+  }
+  .ret[hidden]{display:none}
+  .pyhint{
+    display:block;width:100%;text-align:left;border:0;border-top:1px dashed var(--rule);
+    background:transparent;color:var(--jade);font:12.5px/1.4 var(--f-body);
+    padding:11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .pyhint:hover{background:color-mix(in srgb, var(--jade) 6%, transparent)}
+  .pyhint[hidden]{display:none}
+  .err{
+    margin:0 12px 12px;padding:11px 12px;border-left:3px solid var(--mark);
+    background:color-mix(in srgb, var(--mark) 9%, transparent);color:var(--mark);
+    font:13px/1.65 var(--f-body);border-radius:0 8px 8px 0;
+  }
+  .err[hidden]{display:none}
+  .err__head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .err__line{
+    font:600 11.5px/1 var(--f-body);color:#fff;background:var(--mark);border:0;border-radius:999px;
+    padding:5px 9px;cursor:pointer;
+  }
+  .err__msg{white-space:pre-wrap;overflow-wrap:anywhere}
+
+  /* ── 칠판(파이썬 코드) ─────────────────── */
+  .start{
+    margin-top:14px;padding:14px 16px;border:1px dashed var(--rule);border-radius:14px;
+    background:color-mix(in srgb, var(--jade) 5%, transparent);
+  }
+  .start[hidden]{display:none}
+  .start h3{margin:0 0 8px;font-size:11.5px;letter-spacing:.08em;color:var(--jade);font-weight:700}
+  .start ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink2);line-height:1.95}
+  .start kbd{
+    font:inherit;font-size:11.5px;color:var(--ink);background:var(--paper2);
+    border:1px solid var(--rule);border-bottom-width:2px;border-radius:5px;padding:0 5px;
+  }
+  .board{margin-top:14px}
+  .board[hidden]{display:none}
+  .board__frame{
+    padding:9px;border-radius:14px;
+    background:linear-gradient(160deg,#8f6040,#754f31);
+    box-shadow:0 20px 28px -24px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    .board__frame{background:linear-gradient(160deg,#553a26,#3a2818)}
+  }
+  .board__in{
+    border-radius:6px;padding:12px 14px 15px;min-height:110px;
+    background:radial-gradient(120% 90% at 18% 8%,rgba(255,255,255,.05),transparent 58%),var(--board);
+  }
+  .board__lab{display:flex;align-items:center;gap:8px;font:600 10.5px/1 var(--f-body);letter-spacing:.18em;color:rgba(234,230,214,.55);margin-bottom:10px}
+  .board__lab span{flex:1;height:1px;background:rgba(234,230,214,.16)}
+  #pycode{
+    margin:0;font:12.5px/1.85 var(--f-code);color:var(--chalk);
+    white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;
+  }
+  .board__note{margin:10px 2px 0;font-size:11px;color:rgba(234,230,214,.45);line-height:1.6}
+  @media (max-width:559px){
+    #pycode{font-size:13px;line-height:1.9}
+    .board__note{font-size:10.5px}
+  }
+
+  /* ── 문법 카드 ────────────────────────── */
+  .guide{max-width:1120px;margin:34px auto 0;padding:0 14px}
+  @media (min-width:940px){.guide{padding:0 18px}}
+  .guide h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+  .guide p.sub{margin:0 0 14px;font-size:12.5px;color:var(--ink2)}
+  .kwgroup{margin-top:14px}
+  .kwgroup h3{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.06em}
+  .kwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+  .kw{
+    display:flex;align-items:baseline;gap:7px;padding:7px 10px;border:1px solid var(--rule);
+    border-radius:9px;background:var(--paper2);font-size:12.5px;min-width:0;
+  }
+  .kw code{font-family:var(--f-code);color:var(--ink);font-size:12.5px;white-space:nowrap}
+  .kw span{color:var(--ink2);font-family:var(--f-code);font-size:11.5px;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  details.notes{margin:18px 0 0;border-top:1px dashed var(--rule);padding-top:12px}
+  details.notes summary{cursor:pointer;font-size:13px;color:var(--ink)}
+  details.notes ul{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.9}
+  details.notes code{font-family:var(--f-code);color:var(--ink);font-size:12px;background:var(--paper);border:1px solid var(--rule2);border-radius:4px;padding:0 4px}
+
+  /* ── 발 ───────────────────────────────── */
+  .foot{max-width:1120px;margin:30px auto 0;padding:16px 18px 0;border-top:1px solid var(--rule);
+    display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--ink2)}
+  .foot span{display:inline-flex;gap:6px;align-items:center}
+
+  /* ── 예제 서랍 ────────────────────────── */
+  .mask{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(24,17,9,.45);padding:0}
+  .mask[hidden]{display:none}
+  .drawer{
+    width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--paper2);
+    border:1px solid var(--rule);border-radius:18px 18px 0 0;
+    padding:16px 14px calc(16px + env(safe-area-inset-bottom));
+    box-shadow:0 -22px 48px -26px rgba(0,0,0,.65);animation:up .2s ease-out;
+  }
+  @media (min-width:640px){.mask{align-items:center;padding:20px}.drawer{border-radius:18px}}
+  @keyframes up{from{transform:translateY(16px);opacity:.55}to{transform:translateY(0);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.drawer{animation:none}}
+  .drawer h2{margin:2px 4px 4px;font-size:18px;letter-spacing:-.01em}
+  .drawer p.tip{margin:0 4px 14px;font-size:12px;color:var(--ink2)}
+  .ex{
+    display:flex;gap:11px;align-items:center;width:100%;text-align:left;margin-bottom:8px;
+    padding:12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);
+    color:var(--ink);font-family:var(--f-body);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .ex:hover{background:var(--paper2);border-color:color-mix(in srgb,var(--jade) 35%,transparent)}
+  .ex:active{transform:translateY(1px)}
+  .ex i{flex:none;font-style:normal;font-family:var(--f-code);text-align:center;color:var(--seal);
+    font-size:14px;width:32px}
+  .ex b{display:block;font-size:14px}
+  .ex small{display:block;margin-top:2px;font-size:11.5px;color:var(--ink2)}
+  .close{width:100%;margin-top:6px;padding:12px;border-radius:11px;border:1px solid var(--rule);
+    background:transparent;color:var(--ink);font:14px var(--f-body);cursor:pointer}
+</style>
+</head>
+<body>
+<a class="skip" href="#code">코드로 바로 가기</a>
+
+<header class="hero">
+  <div class="hero__top">
+    <span class="seal" aria-hidden="true">한</span>
+    <span class="brand">한글 파이썬<em>hanpy</em></span>
+    <span class="ver">v1.0 · 웹 배포판</span>
+  </div>
+  <h1>한글로 짜는 <span>파이썬</span></h1>
+  <p class="lead">
+    <b>출력</b>·<b>만약</b>·<b>반복</b>처럼 한글로 코드를 써도 파이썬이 됩니다.
+    설치도 로그인도 없이, 이 브라우저 안에서 바로 실행되고 어떤 코드로 바뀌었는지도 보여 줍니다.
+  </p>
+  <ul class="facts">
+    <li>설치 없음</li>
+    <li>인터넷 없이 실행</li>
+    <li>HTML 파일 하나로 배포</li>
+    <li>쓴 코드는 이 브라우저에만 저장</li>
+  </ul>
+  <ol class="steps">
+    <li><b>1</b> 예제를 고르거나 코드를 고칩니다</li>
+    <li><b>2</b> <kbd>실행</kbd>을 누릅니다</li>
+    <li><b>3</b> <kbd>파이썬</kbd>을 켜면 바뀐 코드가 보입니다</li>
+  </ol>
+</header>
+
+<main class="wrap">
+  <section class="pane pane--code" aria-label="한글 파이썬 코드 쓰기">
+    <div class="card">
+      <div class="bar">
+        <span class="dot" aria-hidden="true"></span>
+        <b>내 코드</b>
+        <span class="saved" id="saved" aria-live="polite">저장됨</span>
+      </div>
+      <div class="editor">
+        <div class="gutter" id="gutter" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocorrect="off"
+          autocomplete="off" aria-label="한글 파이썬 코드"></textarea>
+      </div>
+      <div class="chips" id="chips" role="toolbar" aria-label="한글 낱말 넣기"></div>
+      <div class="acts">
+        <button class="stamp" id="run" type="button">실행</button>
+        <button class="ghost" id="examples" type="button">예제</button>
+        <button class="ghost" id="py" type="button" aria-pressed="false">파이썬</button>
+        <span class="spacer"></span>
+        <span class="hint" id="lineInfo" aria-live="off">1번째 줄</span>
+        <button class="ghost" id="clear" type="button">지우기</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pane pane--out" aria-label="실행 결과">
+    <div class="card">
+      <div class="bar">
+        <b>결과</b>
+        <span class="status" id="status">준비</span>
+      </div>
+      <pre id="out" class="ph" aria-live="polite">실행을 누르면 결과가 여기에 나옵니다.</pre>
+      <p class="ret" id="ret" hidden></p>
+      <div class="err" id="err" hidden></div>
+      <button class="pyhint" id="pyhint" type="button" hidden>파이썬으로 바뀐 코드 보기 ↓</button>
+    </div>
+
+    <section class="start" id="start" aria-label="처음 해 보기">
+      <h3>처음이라면</h3>
+      <ul>
+        <li><b>예제</b>를 눌러 구구단부터 실행해 보세요.</li>
+        <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd>로 바로 실행할 수 있습니다. (맥은 <kbd>⌘</kbd>)</li>
+        <li>실행한 뒤 <b>파이썬</b>을 누르면 바뀐 코드가 보입니다.</li>
+      </ul>
+    </section>
+
+    <section class="board" id="board" aria-label="파이썬으로 바뀐 코드" hidden>
+      <div class="board__frame">
+        <div class="board__in">
+          <div class="board__lab">칠판 · 파이썬으로 바뀐 코드<span></span></div>
+          <pre id="pycode">실행하면 여기에 파이썬 코드가 적힙니다.</pre>
+          <p class="board__note">한글 낱말만 파이썬 낱말로 바뀝니다. 변수 이름과 문자열 안의 한글은 그대로 남습니다.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<section class="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">한글 낱말 ↔ 파이썬</h2>
+  <p class="sub">이 낱말들만 알면 파이썬 코드를 그대로 읽을 수 있습니다.</p>
+  <div id="kwgroups"></div>
+  <details class="notes">
+    <summary>알아 두면 좋은 것</summary>
+    <ul>
+      <li>들여쓰기는 <b>4칸</b>입니다. <code>만약</code>·<code>반복</code>·<code>함수</code> 줄 끝에는 <code>:</code>을 꼭 붙입니다.</li>
+      <li>변수 이름은 한글 그대로 씁니다. 예) <code>이름 = "여러분"</code></li>
+      <li>문자열 안의 한글은 바뀌지 않습니다. <code>출력("만약")</code>은 글자 그대로 ‘만약’을 보여 줍니다.</li>
+      <li><code>f"{이름}님"</code>처럼 쓰면 값이 글자 안에 들어갑니다. 중괄호 안에도 <code>길이(목록)</code> 같은 식을 쓸 수 있습니다.</li>
+      <li>빈 글자 <code>""</code>, 빈 목록 <code>[]</code>, <code>0</code>, <code>거짓</code>, <code>없음</code>은 <b>거짓</b>으로 칩니다.</li>
+      <li>목록·문자열을 다루는 기능은 파이썬 이름 그대로 씁니다. 예) <code>목록.append(값)</code>, <code>" ".join(목록)</code></li>
+      <li>이 페이지는 파이썬의 일부만 실행합니다. 클래스·모듈 가져오기·사전은 아직 지원하지 않습니다.</li>
+      <li>끝나지 않는 반복은 3초를 넘기거나 너무 많이 돌면 스스로 멈춥니다.</li>
+    </ul>
+  </details>
+</section>
+
+<footer class="foot">
+  <span>한글 파이썬 (hanpy) v1.0 — 웹 배포판</span>
+  <span>외부 서버·CDN 없이 이 파일 하나로 동작합니다</span>
+  <span>모든 실행은 이 브라우저 안에서만 일어납니다</span>
+</footer>
+
+<div class="mask" id="mask" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+    <h2 id="exTitle">예제 불러오기</h2>
+    <p class="tip">예제를 누르면 바로 실행됩니다.</p>
+    <div id="exlist"></div>
+    <button class="close" id="closeEx" type="button">닫기</button>
+  </div>
+</div>
+
+<script>
+/*!
+ * 한글 파이썬 (hanpy) 웹 실행 엔진 v1.0
+ * 한글로 쓴 코드를 표준 파이썬 코드로 바꾼 뒤, 그 부분집합을 브라우저 안에서 실행합니다.
+ * 외부 의존 없음 · 순수 자바스크립트
+ */
+(function (global) {
+  'use strict';
+
+  var VERSION = '1.0';
+
+  /* ──────────────────────────────────────────────────────────
+     1. 한글 낱말 → 파이썬 낱말
+     ────────────────────────────────────────────────────────── */
+  var KEYWORDS = {
+    '만약': 'if', '아니면만약': 'elif', '아니면': 'else',
+    '반복': 'for', '동안': 'while', '안에서': 'in',
+    '중단': 'break', '계속': 'continue', '넘김': 'pass',
+    '함수': 'def', '반환': 'return', '돌려주기': 'return',
+    '참': 'True', '거짓': 'False', '없음': 'None',
+    '그리고': 'and', '또는': 'or', '아님': 'not',
+    '출력': 'print', '입력': 'input',
+    '범위': 'range', '길이': 'len', '정수': 'int', '실수': 'float',
+    '문자열': 'str', '목록': 'list', '합계': 'sum',
+    '최대': 'max', '최소': 'min', '정렬': 'sorted',
+    '절대값': 'abs', '반올림': 'round',
+    '클래스': 'class', '가져오기': 'import', '에서': 'from', '별칭': 'as',
+    '시도': 'try', '예외': 'except', '마무리': 'finally'
+  };
+
+  var FULLWIDTH = {
+    '（': '(', '）': ')', '：': ':', '，': ',', '＝': '=',
+    '＋': '+', '－': '-', '＊': '*', '／': '/', '＜': '<', '＞': '>',
+    '［': '[', '］': ']', '｛': '{', '｝': '}', '。': '.', '；': ';',
+    '％': '%', '＆': '&', '｜': '|', '！': '!', '＃': '#'
+  };
+
+  var ID_START = /^[\p{L}_]$/u;
+  var ID_PART = /^[\p{L}\p{N}_]$/u;
+
+  function isIdStart(ch) { return ch !== undefined && ID_START.test(ch); }
+  function isIdPart(ch) { return ch !== undefined && ID_PART.test(ch); }
+
+  /* ──────────────────────────────────────────────────────────
+     2. 오류
+     ────────────────────────────────────────────────────────── */
+  function HanpyError(message, line, kind) {
+    this.name = 'HanpyError';
+    this.message = message;
+    this.line = line || null;
+    this.kind = kind || 'syntax';
+  }
+  HanpyError.prototype = Object.create(Error.prototype);
+  HanpyError.prototype.constructor = HanpyError;
+
+  function fail(message, line, kind) { throw new HanpyError(message, line, kind); }
+
+  /* ──────────────────────────────────────────────────────────
+     3. 번역기 — 문자열·주석 안은 건드리지 않고 낱말만 바꾼다
+     ────────────────────────────────────────────────────────── */
+  function translate(src) {
+    if (typeof src !== 'string') return '';
+    if (src.charCodeAt(0) === 0xFEFF) src = src.slice(1);
+
+    var out = '';
+    var i = 0, n = src.length;
+    var prev = '';            // 직전에 내보낸 의미 있는 글자
+    var lastIdent = null;     // 바로 앞에 붙어 있는 낱말 (f"..." 판별용)
+    var line = 1;
+
+    while (i < n) {
+      var ch = src[i];
+
+      if (ch === '\n') { out += ch; prev = ''; lastIdent = null; line++; i++; continue; }
+
+      if (ch === '#') {
+        while (i < n && src[i] !== '\n') { out += src[i]; i++; }
+        continue;
+      }
+
+      if (ch === '"' || ch === "'") {
+        var span = stringSpan(src, i);
+        var prefix = (lastIdent && lastIdent.end === i) ? lastIdent.word : '';
+        if (prefix && /f/i.test(prefix)) {
+          var inner = src.slice(span.innerStart, span.innerEnd);
+          out += src.slice(i, span.innerStart)
+            + translateFStringBody(inner, /r/i.test(prefix))
+            + src.slice(span.innerEnd, span.end);
+        } else {
+          out += src.slice(i, span.end);
+        }
+        for (var k = i; k < span.end; k++) if (src[k] === '\n') line++;
+        prev = src[span.end - 1] || '';
+        lastIdent = null;
+        i = span.end;
+        continue;
+      }
+
+      if (isIdStart(ch)) {
+        var j = i + 1;
+        while (j < n && isIdPart(src[j])) j++;
+        var word = src.slice(i, j);
+        var afterDot = prev === '.';
+
+        if (!afterDot && word === '아니면') {
+          var m = j;
+          while (m < n && (src[m] === ' ' || src[m] === '\t')) m++;
+          var m2 = m;
+          while (m2 < n && isIdPart(src[m2])) m2++;
+          if (m2 > m && src.slice(m, m2) === '만약') {
+            out += 'elif'; prev = 'f'; lastIdent = null; i = m2; continue;
+          }
+        }
+        if (!afterDot && KEYWORDS[word]) {
+          out += KEYWORDS[word];
+          prev = KEYWORDS[word].charAt(KEYWORDS[word].length - 1);
+        } else {
+          out += word;
+          prev = word.charAt(word.length - 1);
+        }
+        lastIdent = { word: word, end: j };
+        i = j;
+        continue;
+      }
+
+      if (FULLWIDTH[ch]) { out += FULLWIDTH[ch]; prev = FULLWIDTH[ch]; lastIdent = null; i++; continue; }
+
+      out += ch;
+      if (!/\s/.test(ch)) { prev = ch; lastIdent = null; }
+      i++;
+    }
+    return out;
+  }
+
+  /* f 문자열 본문: { } 안의 식만 번역한다. */
+  function translateFStringBody(s, isRaw) {
+    var out = '', i = 0, n = s.length;
+    while (i < n) {
+      var c = s[i];
+      if (c === '{') {
+        if (s[i + 1] === '{') { out += '{{'; i += 2; continue; }
+        var depth = 1, j = i + 1, quote = null;
+        while (j < n) {
+          var d = s[j];
+          if (quote) {
+            if (d === '\\') { j += 2; continue; }
+            if (d === quote) quote = null;
+            j++; continue;
+          }
+          if (d === '"' || d === "'") { quote = d; j++; continue; }
+          if (d === '(' || d === '[' || d === '{') depth++;
+          else if (d === ')' || d === ']' || d === '}') { depth--; if (!depth) break; }
+          j++;
+        }
+        if (j >= n) { out += s.slice(i); break; }
+        var inner = s.slice(i + 1, j);
+        var cut = -1, dep = 0, q = null, k = 0;
+        while (k < inner.length) {
+          var e = inner[k];
+          if (q) {
+            if (e === '\\') { k += 2; continue; }
+            if (e === q) q = null;
+            k++; continue;
+          }
+          if (e === '"' || e === "'") { q = e; k++; continue; }
+          if (e === '(' || e === '[' || e === '{') dep++;
+          else if (e === ')' || e === ']' || e === '}') dep--;
+          else if (dep === 0 && e === ':') { cut = k; break; }
+          else if (dep === 0 && e === '!' && /[rsa]/.test(inner[k + 1] || '')
+                   && (k + 2 >= inner.length || inner[k + 2] === ':')) { cut = k; break; }
+          k++;
+        }
+        var expr = cut < 0 ? inner : inner.slice(0, cut);
+        var tail = cut < 0 ? '' : inner.slice(cut);
+        out += '{' + translate(expr) + translateSpecTail(tail) + '}';
+        i = j + 1;
+        continue;
+      }
+      out += c;
+      i++;
+    }
+    return out;
+  }
+
+  function translateSpecTail(tail) {
+    var out = '', i = 0, n = tail.length;
+    while (i < n) {
+      if (tail[i] !== '{') { out += tail[i]; i++; continue; }
+      var depth = 1, j = i + 1;
+      while (j < n) {
+        if (tail[j] === '{') depth++;
+        else if (tail[j] === '}') { depth--; if (!depth) break; }
+        j++;
+      }
+      out += '{' + translate(tail.slice(i + 1, j)) + '}';
+      i = j + 1;
+    }
+    return out;
+  }
+
+  // 문자열 하나의 범위(따옴표·내용)를 찾는다.
+  function stringSpan(src, i) {
+    var q = src[i];
+    var n = src.length;
+    var triple = src.startsWith(q + q + q, i);
+    var j = i + (triple ? 3 : 1);
+    var innerStart = j;
+    while (j < n) {
+      var c = src[j];
+      if (c === '\\') { j += 2; continue; }
+      if (triple) {
+        if (src.startsWith(q + q + q, j)) {
+          return { end: j + 3, innerStart: innerStart, innerEnd: j, triple: true };
+        }
+        j++;
+        continue;
+      }
+      if (c === q) return { end: j + 1, innerStart: innerStart, innerEnd: j, triple: false };
+      if (c === '\n') return { end: j, innerStart: innerStart, innerEnd: j, triple: false };
+      j++;
+    }
+    return { end: j, innerStart: innerStart, innerEnd: j, triple: triple };
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     4. 토크나이저 (파이썬 부분집합)
+     ────────────────────────────────────────────────────────── */
+  var OPS = [
+    '**=', '//=', '>>=', '<<=',
+    '==', '!=', '<=', '>=', '//', '**', '<<', '>>',
+    '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '->', ':=',
+    '+', '-', '*', '/', '%', '<', '>', '=', '(', ')', '[', ']', '{', '}',
+    ',', ':', '.', ';', '&', '|', '^', '~', '@'
+  ];
+
+  var STRING_PREFIX = /^(?:[fFrRbBuU]|fr|Fr|fR|FR|rf|rF|Rf|RF)$/;
+
+  function tokenize(src) {
+    var toks = [];
+    var i = 0, n = src.length, line = 1;
+    var indents = [0];
+    var depth = 0;
+    var lineStart = true;
+    var lineHasToken = false;
+
+    function push(type, value, extra) {
+      var t = { type: type, value: value, line: line };
+      if (extra) for (var k in extra) t[k] = extra[k];
+      toks.push(t);
+      if (type !== 'NEWLINE' && type !== 'INDENT' && type !== 'DEDENT') lineHasToken = true;
+    }
+
+    while (i < n) {
+      if (lineStart && depth === 0) {
+        var w = 0, j = i;
+        while (j < n) {
+          if (src[j] === ' ') { w++; j++; }
+          else if (src[j] === '\t') { w += 4 - (w % 4); j++; }
+          else break;
+        }
+        var rest = j < n ? src[j] : '';
+        if (rest === '\n' || rest === '\r' || rest === '' || rest === '#') {
+          i = j; lineStart = false; continue;
+        }
+        var cur = indents[indents.length - 1];
+        if (w > cur) {
+          indents.push(w);
+          toks.push({ type: 'INDENT', value: '', line: line });
+        } else if (w < cur) {
+          while (indents.length > 1 && w < indents[indents.length - 1]) {
+            indents.pop();
+            toks.push({ type: 'DEDENT', value: '', line: line });
+          }
+          if (w !== indents[indents.length - 1]) {
+            fail('들여쓰기가 맞지 않습니다. 같은 단계의 줄은 같은 칸 수로 맞춰 주세요.', line, 'indent');
+          }
+        }
+        i = j; lineStart = false;
+        continue;
+      }
+
+      var ch = src[i];
+
+      if (ch === '\n') {
+        if (depth === 0) {
+          if (lineHasToken) {
+            toks.push({ type: 'NEWLINE', value: '', line: line });
+            lineHasToken = false;
+          }
+          lineStart = true;
+        }
+        i++; line++;
+        continue;
+      }
+      if (ch === '\r') { i++; continue; }
+      if (ch === ' ' || ch === '\t') { i++; continue; }
+
+      if (ch === '#') {
+        while (i < n && src[i] !== '\n') i++;
+        continue;
+      }
+
+      if (ch === '\\' && (src[i + 1] === '\n' || (src[i + 1] === '\r' && src[i + 2] === '\n'))) {
+        i += (src[i + 1] === '\r') ? 3 : 2;
+        line++;
+        continue;
+      }
+
+      if (isIdStart(ch)) {
+        var k = i + 1;
+        while (k < n && isIdPart(src[k])) k++;
+        var word = src.slice(i, k);
+        var q = src[k];
+        if ((q === '"' || q === "'") && STRING_PREFIX.test(word)) {
+          var s1 = scanString(src, k, word, line);
+          toks.push({ type: s1.isF ? 'FSTR' : 'STR', value: s1.value, line: line, raw: s1.raw, quote: q });
+          line += s1.newlines;
+          i = s1.end;
+          lineHasToken = true;
+          continue;
+        }
+        push('NAME', word);
+        i = k;
+        continue;
+      }
+
+      if (ch === '"' || ch === "'") {
+        var s2 = scanString(src, i, '', line);
+        toks.push({ type: s2.isF ? 'FSTR' : 'STR', value: s2.value, line: line, raw: s2.raw, quote: ch });
+        line += s2.newlines;
+        i = s2.end;
+        lineHasToken = true;
+        continue;
+      }
+
+      if (/[0-9]/.test(ch) || (ch === '.' && /[0-9]/.test(src[i + 1] || ''))) {
+        var e = readNumber(src, i);
+        push('NUM', src.slice(i, e));
+        i = e;
+        continue;
+      }
+
+      var op = null;
+      for (var oi = 0; oi < OPS.length; oi++) {
+        if (src.startsWith(OPS[oi], i)) { op = OPS[oi]; break; }
+      }
+      if (op) {
+        if (op === '(' || op === '[' || op === '{') depth++;
+        else if (op === ')' || op === ']' || op === '}') depth = Math.max(0, depth - 1);
+        push('OP', op);
+        i += op.length;
+        continue;
+      }
+
+      fail('쓸 수 없는 글자가 있습니다: “' + ch + '”', line, 'syntax');
+    }
+
+    if (depth > 0) fail('괄호가 닫히지 않았습니다. ‘)’, ‘]’, ‘}’를 확인해 주세요.', line, 'syntax');
+    if (lineHasToken) toks.push({ type: 'NEWLINE', value: '', line: line });
+    while (indents.length > 1) { indents.pop(); toks.push({ type: 'DEDENT', value: '', line: line }); }
+    toks.push({ type: 'EOF', value: '', line: line });
+    return toks;
+  }
+
+  function readNumber(src, i) {
+    var j = i, n = src.length;
+    if (src[i] === '0' && /[xXoObB]/.test(src[i + 1] || '')) {
+      j = i + 2;
+      while (j < n && /[0-9a-fA-F_]/.test(src[j])) j++;
+      return j;
+    }
+    while (j < n && /[0-9_]/.test(src[j])) j++;
+    if (src[j] === '.') {
+      j++;
+      while (j < n && /[0-9_]/.test(src[j])) j++;
+    }
+    if (/[eE]/.test(src[j] || '')) {
+      var k = j + 1;
+      if (/[+-]/.test(src[k] || '')) k++;
+      if (/[0-9]/.test(src[k] || '')) {
+        j = k;
+        while (j < n && /[0-9_]/.test(src[j])) j++;
+      }
+    }
+    return j;
+  }
+
+  function scanString(src, i, prefix, line) {
+    var q = src[i];
+    var n = src.length;
+    var triple = src.startsWith(q + q + q, i);
+    var j = i + (triple ? 3 : 1);
+    var newlines = 0;
+    var isF = /f/i.test(prefix);
+    var isRaw = /r/i.test(prefix);
+    var fdepth = 0;   // f 문자열 안의 { } 깊이
+
+    while (j < n) {
+      var c = src[j];
+      if (c === '\\') {
+        if (j + 1 < n && src[j + 1] === '\n') newlines++;
+        j += 2;
+        continue;
+      }
+      if (isF) {
+        if (c === '{') {
+          if (fdepth === 0 && src[j + 1] === '{') { j += 2; continue; }
+          fdepth++; j++; continue;
+        }
+        if (c === '}') {
+          if (fdepth === 0 && src[j + 1] === '}') { j += 2; continue; }
+          if (fdepth > 0) fdepth--;
+          j++; continue;
+        }
+        if (fdepth > 0 && (c === '"' || c === "'")) {
+          var q2 = c, k2 = j + 1;
+          while (k2 < n) {
+            if (src[k2] === '\\') { k2 += 2; continue; }
+            if (src[k2] === q2) { k2++; break; }
+            k2++;
+          }
+          j = k2; continue;
+        }
+      }
+      if (triple) {
+        if (fdepth === 0 && src.startsWith(q + q + q, j)) {
+          return { value: src.slice(i + 3, j), end: j + 3, newlines: newlines, isF: isF, raw: isRaw };
+        }
+        if (c === '\n') newlines++;
+        j++;
+        continue;
+      }
+      if (c === q && fdepth === 0) {
+        return { value: src.slice(i + 1, j), end: j + 1, newlines: 0, isF: isF, raw: isRaw };
+      }
+      if (c === '\n') {
+        fail('따옴표가 닫히지 않았습니다. 문자열은 한 줄 안에서 닫아 주세요.', line, 'syntax');
+      }
+      j++;
+    }
+    fail('따옴표가 닫히지 않았습니다.', line, 'syntax');
+    return null;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     5. 파서
+     ────────────────────────────────────────────────────────── */
+  var COMPARE_OPS = { '==': 1, '!=': 1, '<': 1, '<=': 1, '>': 1, '>=': 1 };
+
+  function Parser(toks) {
+    this.t = toks;
+    this.i = 0;
+  }
+
+  Parser.prototype.peek = function (k) {
+    var idx = Math.min(this.i + (k || 0), this.t.length - 1);
+    return this.t[idx];
+  };
+  Parser.prototype.next = function () { return this.t[this.i++]; };
+  Parser.prototype.check = function (type, value) {
+    var t = this.peek();
+    return t.type === type && (value === undefined || t.value === value);
+  };
+  Parser.prototype.describe = function (t) {
+    if (t.type === 'EOF') return '코드의 끝';
+    if (t.type === 'NEWLINE') return '줄의 끝';
+    if (t.type === 'INDENT') return '들여쓰기';
+    if (t.type === 'DEDENT') return '들여쓰기 끝';
+    return '‘' + t.value + '’';
+  };
+
+  Parser.prototype.need = function (type, value, what) {
+    if (this.check(type, value)) return this.next();
+    fail(this.describe(this.peek()) + ' 자리에 ' + what + '이(가) 필요합니다.', this.peek().line, 'syntax');
+  };
+
+  Parser.prototype.parseProgram = function () {
+    var body = [];
+    while (!this.check('EOF')) {
+      if (this.check('NEWLINE')) { this.next(); continue; }
+      if (this.check('INDENT')) {
+        fail('들여쓰기가 갑자기 깊어졌습니다. 앞 줄과 같은 칸에 맞춰 주세요.', this.peek().line, 'indent');
+      }
+      if (this.check('DEDENT')) { this.next(); continue; }
+      body.push(this.parseStatement());
+    }
+    return body;
+  };
+
+  Parser.prototype.parseStatement = function () {
+    var t = this.peek();
+
+    if (t.type === 'INDENT') {
+      fail('들여쓰기가 한 단계 더 들어갔습니다. 같은 단계의 줄은 같은 칸 수로 맞춰 주세요.', t.line, 'indent');
+    }
+
+    if (t.type === 'NAME') {
+      switch (t.value) {
+        case 'if': return this.parseIf();
+        case 'for': return this.parseFor();
+        case 'while': return this.parseWhile();
+        case 'def': return this.parseDef();
+        case 'return': {
+          this.next();
+          var v = null;
+          if (!this.check('NEWLINE') && !this.check('EOF') && !this.check('DEDENT') && !this.check('OP', ';')) {
+            v = this.parseExpr();
+          }
+          this.endStatement();
+          return { k: 'Return', value: v, line: t.line };
+        }
+        case 'break': this.next(); this.endStatement(); return { k: 'Break', line: t.line };
+        case 'continue': this.next(); this.endStatement(); return { k: 'Continue', line: t.line };
+        case 'pass': this.next(); this.endStatement(); return { k: 'Pass', line: t.line };
+        case 'class':
+          fail('‘클래스’는 이 웹 버전에서 아직 지원하지 않습니다. 함수와 변수로 만들어 보세요.', t.line, 'syntax');
+          break;
+        case 'import':
+        case 'from':
+          fail('다른 모듈을 가져오는 문법(가져오기)은 이 웹 버전에서 지원하지 않습니다.', t.line, 'syntax');
+          break;
+        case 'try':
+        case 'except':
+        case 'finally':
+          fail('‘시도/예외’ 문법은 이 웹 버전에서 아직 지원하지 않습니다.', t.line, 'syntax');
+          break;
+        case 'elif':
+        case 'else':
+          fail('‘' + t.value + '’는 ‘만약’ 바로 뒤에 와야 합니다.', t.line, 'syntax');
+          break;
+      }
+    }
+    return this.parseSimple();
+  };
+
+  Parser.prototype.endStatement = function () {
+    if (this.check('NEWLINE')) { this.next(); return; }
+    if (this.check('EOF') || this.check('DEDENT')) return;
+    if (this.check('OP', ';')) { this.next(); return; }
+    var t = this.peek();
+    fail('이 줄을 어떻게 읽어야 할지 모르겠습니다. ' + this.describe(t) + ' 앞을 확인해 주세요.', t.line, 'syntax');
+  };
+
+  Parser.prototype.expectColon = function (label) {
+    if (this.check('OP', ':')) return this.next();
+    var t = this.peek();
+    if (t.type === 'NEWLINE' || t.type === 'EOF') {
+      fail('‘' + label + '’ 줄 끝에 ‘:’을(를) 빠뜨렸습니다.', t.line, 'syntax');
+    }
+    fail('‘:’이(가) 필요합니다. (‘' + label + '’ 줄 끝)', t.line, 'syntax');
+    return null;
+  };
+
+  Parser.prototype.parseSuite = function (label) {
+    if (this.check('NEWLINE')) {
+      this.next();
+      if (!this.check('INDENT')) {
+        fail('‘' + label + '’ 다음 줄은 4칸 들여써서 무엇을 할지 적어 주세요.', this.peek().line, 'indent');
+      }
+      this.next();
+      var body = [];
+      while (!this.check('DEDENT') && !this.check('EOF')) {
+        if (this.check('NEWLINE')) { this.next(); continue; }
+        body.push(this.parseStatement());
+      }
+      if (this.check('DEDENT')) this.next();
+      return body;
+    }
+    var t = this.peek();
+    fail('‘:’ 뒤에서는 줄을 바꾸고 다음 줄을 4칸 들여써 주세요.', t.line, 'indent');
+    return [];
+  };
+
+  Parser.prototype.parseIf = function () {
+    var kw = this.next();
+    var label = kw.value === 'elif' ? '아니면만약' : '만약';
+    var cond = this.parseExpr();
+    this.expectColon(label);
+    var body = this.parseSuite(label);
+    var orelse = null;
+
+    if (this.check('NAME', 'elif')) {
+      orelse = [this.parseIf()];
+    } else if (this.check('NAME', 'else')) {
+      this.next();
+      this.expectColon('아니면');
+      orelse = this.parseSuite('아니면');
+    }
+    return { k: 'If', cond: cond, body: body, orelse: orelse, line: kw.line };
+  };
+
+  Parser.prototype.parseFor = function () {
+    var kw = this.next();
+    var t = this.peek();
+    if (t.type !== 'NAME') {
+      fail('‘반복’ 다음에는 변수 이름이 와야 합니다. 예) 반복 i 안에서 범위(3):', t.line, 'syntax');
+    }
+    this.next();
+    if (this.check('OP', ',')) {
+      fail('반복문의 변수는 하나만 쓸 수 있습니다.', this.peek().line, 'syntax');
+    }
+    if (!this.check('NAME', 'in')) {
+      fail('‘반복 ’ 다음에는 ‘안에서’가 필요합니다. 예) 반복 i 안에서 범위(3):', this.peek().line, 'syntax');
+    }
+    this.next();
+    var iter = this.parseOr();
+    this.expectColon('반복');
+    var body = this.parseSuite('반복');
+    return { k: 'For', target: t.value, iter: iter, body: body, line: kw.line };
+  };
+
+  Parser.prototype.parseWhile = function () {
+    var kw = this.next();
+    var cond = this.parseExpr();
+    this.expectColon('동안');
+    var body = this.parseSuite('동안');
+    return { k: 'While', cond: cond, body: body, line: kw.line };
+  };
+
+  Parser.prototype.parseDef = function () {
+    var kw = this.next();
+    var nameTok = this.peek();
+    if (nameTok.type !== 'NAME') {
+      fail('‘함수’ 다음에는 함수 이름이 와야 합니다. 예) 함수 인사(이름):', nameTok.line, 'syntax');
+    }
+    this.next();
+    if (!this.check('OP', '(')) {
+      fail('함수 이름 다음에 ‘(매개변수)’를 써 주세요. 예) 함수 인사(이름):', this.peek().line, 'syntax');
+    }
+    this.next();
+    var params = [];
+    if (!this.check('OP', ')')) {
+      while (true) {
+        var p = this.peek();
+        if (p.type !== 'NAME') {
+          fail('매개변수 자리에는 이름이 와야 합니다.', p.line, 'syntax');
+        }
+        this.next();
+        var def = null;
+        if (this.check('OP', '=')) { this.next(); def = this.parseExpr(); }
+        params.push({ name: p.value, def: def });
+        if (this.check('OP', ',')) {
+          this.next();
+          if (this.check('OP', ')')) break;
+          continue;
+        }
+        break;
+      }
+    }
+    if (!this.check('OP', ')')) fail('매개변수 목록을 ‘)’로 닫아 주세요.', this.peek().line, 'syntax');
+    this.next();
+    this.expectColon('함수');
+    var body = this.parseSuite('함수');
+    return { k: 'Def', name: nameTok.value, params: params, body: body, line: kw.line };
+  };
+
+  Parser.prototype.parseSimple = function () {
+    var start = this.peek();
+    var left = this.parseExpr();
+    var t = this.peek();
+
+    if (t.type === 'OP' && t.value === '=') {
+      this.next();
+      var value = this.parseExpr();
+      if (this.check('OP', '=')) {
+        fail('한 줄에 ‘=’를 두 번 쓸 수 없습니다.', this.peek().line, 'syntax');
+      }
+      this.endStatement();
+      return { k: 'Assign', target: left, value: value, line: start.line };
+    }
+    if (t.type === 'OP' && /^(?:\+|-|\*|\/|\/\/|%|\*\*)=$/.test(t.value)) {
+      this.next();
+      var v = this.parseExpr();
+      this.endStatement();
+      return { k: 'AugAssign', op: t.value.slice(0, -1), target: left, value: v, line: start.line };
+    }
+    this.endStatement();
+    return { k: 'Expr', e: left, line: start.line };
+  };
+
+  /* ── 식 ─────────────────────────────────────────────────── */
+  Parser.prototype.parseExpr = function () { return this.parseTernary(); };
+
+  Parser.prototype.parseTernary = function () {
+    var a = this.parseOr();
+    if (this.check('NAME', 'if')) {
+      var t = this.next();
+      var cond = this.parseOr();
+      if (!this.check('NAME', 'else')) {
+        fail('조건식에는 ‘아니면’(else)이 함께 필요합니다.', this.peek().line, 'syntax');
+      }
+      this.next();
+      var b = this.parseTernary();
+      return { k: 'IfExp', a: a, cond: cond, b: b, line: t.line };
+    }
+    return a;
+  };
+
+  Parser.prototype.parseOr = function () {
+    var first = this.parseAnd();
+    if (!this.check('NAME', 'or')) return first;
+    var vals = [first];
+    while (this.check('NAME', 'or')) { this.next(); vals.push(this.parseAnd()); }
+    return { k: 'Bool', op: 'or', vals: vals, line: first.line };
+  };
+
+  Parser.prototype.parseAnd = function () {
+    var first = this.parseNot();
+    if (!this.check('NAME', 'and')) return first;
+    var vals = [first];
+    while (this.check('NAME', 'and')) { this.next(); vals.push(this.parseNot()); }
+    return { k: 'Bool', op: 'and', vals: vals, line: first.line };
+  };
+
+  Parser.prototype.parseNot = function () {
+    if (this.check('NAME', 'not')) {
+      var t = this.next();
+      return { k: 'Unary', op: 'not', e: this.parseNot(), line: t.line };
+    }
+    return this.parseComparison();
+  };
+
+  Parser.prototype.parseComparison = function () {
+    var first = this.parseBitOr();
+    var ops = [], rights = [];
+    while (true) {
+      var t = this.peek();
+      var op = null;
+      if (t.type === 'OP' && COMPARE_OPS[t.value]) op = t.value;
+      else if (t.type === 'NAME' && t.value === 'in') op = 'in';
+      else if (t.type === 'NAME' && t.value === 'not' && this.peek(1).type === 'NAME' && this.peek(1).value === 'in') {
+        this.next(); op = 'not in';
+      } else if (t.type === 'NAME' && t.value === 'is') {
+        if (this.peek(1).type === 'NAME' && this.peek(1).value === 'not') { this.next(); op = 'is not'; }
+        else op = 'is';
+      }
+      if (!op) break;
+      this.next();
+      ops.push(op);
+      rights.push(this.parseBitOr());
+    }
+    if (!ops.length) return first;
+    return { k: 'Compare', first: first, ops: ops, rights: rights, line: first.line };
+  };
+
+  Parser.prototype.parseBitOr = function () {
+    var l = this.parseBitXor();
+    while (this.check('OP', '|')) { this.next(); l = { k: 'Bin', op: '|', l: l, r: this.parseBitXor(), line: l.line }; }
+    return l;
+  };
+  Parser.prototype.parseBitXor = function () {
+    var l = this.parseBitAnd();
+    while (this.check('OP', '^')) { this.next(); l = { k: 'Bin', op: '^', l: l, r: this.parseBitAnd(), line: l.line }; }
+    return l;
+  };
+  Parser.prototype.parseBitAnd = function () {
+    var l = this.parseShift();
+    while (this.check('OP', '&')) { this.next(); l = { k: 'Bin', op: '&', l: l, r: this.parseShift(), line: l.line }; }
+    return l;
+  };
+  Parser.prototype.parseShift = function () {
+    var l = this.parseArith();
+    while (this.check('OP', '<<') || this.check('OP', '>>')) {
+      var op = this.next().value;
+      l = { k: 'Bin', op: op, l: l, r: this.parseArith(), line: l.line };
+    }
+    return l;
+  };
+  Parser.prototype.parseArith = function () {
+    var l = this.parseTerm();
+    while (this.check('OP', '+') || this.check('OP', '-')) {
+      var op = this.next().value;
+      l = { k: 'Bin', op: op, l: l, r: this.parseTerm(), line: l.line };
+    }
+    return l;
+  };
+  Parser.prototype.parseTerm = function () {
+    var l = this.parseUnary();
+    while (this.check('OP', '*') || this.check('OP', '/') || this.check('OP', '//') || this.check('OP', '%')) {
+      var op = this.next().value;
+      l = { k: 'Bin', op: op, l: l, r: this.parseUnary(), line: l.line };
+    }
+    return l;
+  };
+  Parser.prototype.parseUnary = function () {
+    var t = this.peek();
+    if (t.type === 'OP' && (t.value === '-' || t.value === '+' || t.value === '~')) {
+      this.next();
+      return { k: 'Unary', op: t.value, e: this.parseUnary(), line: t.line };
+    }
+    return this.parsePower();
+  };
+  Parser.prototype.parsePower = function () {
+    var base = this.parsePostfix();
+    if (this.check('OP', '**')) {
+      this.next();
+      return { k: 'Bin', op: '**', l: base, r: this.parseUnary(), line: base.line };
+    }
+    return base;
+  };
+
+  Parser.prototype.parsePostfix = function () {
+    var e = this.parseAtom();
+    while (true) {
+      if (this.check('OP', '(')) {
+        var args = this.parseCallArgs();
+        e = { k: 'Call', fn: e, args: args.args, kwargs: args.kwargs, line: e.line };
+        continue;
+      }
+      if (this.check('OP', '[')) {
+        this.next();
+        e = this.parseSubscript(e);
+        continue;
+      }
+      if (this.check('OP', '.')) {
+        this.next();
+        var nameTok = this.peek();
+        if (nameTok.type !== 'NAME') fail('‘.’ 뒤에는 이름이 와야 합니다.', nameTok.line, 'syntax');
+        this.next();
+        e = { k: 'Attr', obj: e, name: nameTok.value, line: e.line };
+        continue;
+      }
+      break;
+    }
+    return e;
+  };
+
+  Parser.prototype.parseCallArgs = function () {
+    this.next(); // (
+    var args = [], kwargs = [];
+    if (this.check('OP', ')')) { this.next(); return { args: args, kwargs: kwargs }; }
+    while (true) {
+      if (this.check('OP', '*') || this.check('OP', '**')) {
+        fail('별표(*)로 인자를 펼치는 문법은 지원하지 않습니다.', this.peek().line, 'syntax');
+      }
+      var t = this.peek();
+      if (t.type === 'NAME' && this.peek(1).type === 'OP' && this.peek(1).value === '=') {
+        this.next(); this.next();
+        kwargs.push({ name: t.value, value: this.parseExpr(), line: t.line });
+      } else {
+        args.push(this.parseExpr());
+      }
+      if (this.check('OP', ',')) {
+        this.next();
+        if (this.check('OP', ')')) break;
+        continue;
+      }
+      break;
+    }
+    if (!this.check('OP', ')')) fail('인자 목록을 ‘)’로 닫아 주세요.', this.peek().line, 'syntax');
+    this.next();
+    return { args: args, kwargs: kwargs };
+  };
+
+  Parser.prototype.parseSubscript = function (obj) {
+    var lower = null, upper = null, step = null, isSlice = false;
+    if (!this.check('OP', ':')) lower = this.parseExpr();
+    if (this.check('OP', ':')) {
+      isSlice = true;
+      this.next();
+      if (!this.check('OP', ':') && !this.check('OP', ']')) upper = this.parseExpr();
+      if (this.check('OP', ':')) {
+        this.next();
+        if (!this.check('OP', ']')) step = this.parseExpr();
+      }
+    }
+    if (!this.check('OP', ']')) fail('‘[’를 ‘]’로 닫아 주세요.', this.peek().line, 'syntax');
+    this.next();
+    if (!isSlice) return { k: 'Index', obj: obj, index: lower, line: obj.line };
+    return { k: 'Slice', obj: obj, lower: lower, upper: upper, step: step, line: obj.line };
+  };
+
+  Parser.prototype.parseAtom = function () {
+    var t = this.peek();
+
+    if (t.type === 'NUM') {
+      this.next();
+      return { k: 'Num', v: parseNumberText(t.value, t.line), line: t.line };
+    }
+    if (t.type === 'STR' || t.type === 'FSTR') {
+      return this.parseStrings();
+    }
+    if (t.type === 'NAME') {
+      if (t.value === 'True') { this.next(); return { k: 'Const', v: true, line: t.line }; }
+      if (t.value === 'False') { this.next(); return { k: 'Const', v: false, line: t.line }; }
+      if (t.value === 'None') { this.next(); return { k: 'Const', v: null, line: t.line }; }
+      if (t.value === 'lambda' || t.value === 'yield' || t.value === 'await' || t.value === 'assert' || t.value === 'del') {
+        fail('‘' + t.value + '’는 이 웹 버전에서 지원하지 않습니다.', t.line, 'syntax');
+      }
+      this.next();
+      return { k: 'Name', id: t.value, line: t.line };
+    }
+    if (t.type === 'OP' && t.value === '(') {
+      this.next();
+      if (this.check('OP', ')')) fail('빈 괄호 ‘()’는 지원하지 않습니다.', t.line, 'syntax');
+      var e = this.parseExpr();
+      if (this.check('OP', ',')) {
+        fail('쉼표로 여러 값을 묶는 문법(튜플)은 이 웹 버전에서 지원하지 않습니다.', t.line, 'syntax');
+      }
+      if (!this.check('OP', ')')) fail('‘)’로 닫아 주세요.', this.peek().line, 'syntax');
+      this.next();
+      return e;
+    }
+    if (t.type === 'OP' && t.value === '[') {
+      this.next();
+      if (this.check('OP', ']')) { this.next(); return { k: 'List', items: [], line: t.line }; }
+      var first = this.parseExpr();
+      if (this.check('NAME', 'for')) {
+        return this.parseListComp(first, t.line);
+      }
+      var items = [first];
+      while (this.check('OP', ',')) {
+        this.next();
+        if (this.check('OP', ']')) break;
+        items.push(this.parseExpr());
+      }
+      if (!this.check('OP', ']')) fail('목록을 ‘]’로 닫아 주세요.', this.peek().line, 'syntax');
+      this.next();
+      return { k: 'List', items: items, line: t.line };
+    }
+    if (t.type === 'OP' && t.value === '{') {
+      fail('사전({ })과 집합은 이 웹 버전에서 지원하지 않습니다. 목록([ ])을 써 보세요.', t.line, 'syntax');
+    }
+    if (t.type === 'OP' && t.value === ':') {
+      fail('‘:’ 자리에 값이 빠졌습니다.', t.line, 'syntax');
+    }
+    fail(this.describe(t) + ' 자리에 값이 와야 합니다.', t.line, 'syntax');
+    return null;
+  };
+
+  Parser.prototype.parseListComp = function (elt, line) {
+    var fors = [];
+    while (this.check('NAME', 'for')) {
+      this.next();
+      var targetTok = this.peek();
+      if (targetTok.type !== 'NAME') fail('‘반복’ 다음에 변수 이름이 와야 합니다.', targetTok.line, 'syntax');
+      this.next();
+      if (!this.check('NAME', 'in')) fail('‘반복’ 다음에 ‘안에서’가 필요합니다.', this.peek().line, 'syntax');
+      this.next();
+      var iter = this.parseOr();
+      var ifs = [];
+      while (this.check('NAME', 'if')) {
+        this.next();
+        ifs.push(this.parseOr());
+      }
+      fors.push({ target: targetTok.value, iter: iter, ifs: ifs });
+    }
+    if (!this.check('OP', ']')) fail('목록을 ‘]’로 닫아 주세요.', this.peek().line, 'syntax');
+    this.next();
+    return { k: 'ListComp', elt: elt, fors: fors, line: line };
+  };
+
+  Parser.prototype.parseStrings = function () {
+    var parts = [];
+    var line = this.peek().line;
+    while (this.check('STR') || this.check('FSTR')) {
+      var t = this.next();
+      if (t.type === 'STR') {
+        parts.push({ s: decodeEscapes(t.value, t.raw) });
+      } else {
+        var segs = parseFString(t.value, t.raw, t.line);
+        for (var i = 0; i < segs.length; i++) parts.push(segs[i]);
+      }
+    }
+    return { k: 'Str', parts: parts, line: line };
+  };
+
+  /* ── f-string ───────────────────────────────────────────── */
+  function parseFString(raw, isRaw, line) {
+    var parts = [];
+    var buf = '';
+    var i = 0, n = raw.length;
+
+    function flush() {
+      if (buf) { parts.push({ s: decodeEscapes(buf, isRaw) }); buf = ''; }
+    }
+
+    while (i < n) {
+      var c = raw[i];
+      if (c === '{') {
+        if (raw[i + 1] === '{') { buf += '{'; i += 2; continue; }
+        // 식의 끝(짝이 맞는 '}') 찾기
+        var depth = 1, j = i + 1, quote = null;
+        while (j < n) {
+          var d = raw[j];
+          if (quote) {
+            if (d === '\\') { j += 2; continue; }
+            if (d === quote) quote = null;
+            j++;
+            continue;
+          }
+          if (d === '"' || d === "'") { quote = d; j++; continue; }
+          if (d === '(' || d === '[' || d === '{') depth++;
+          else if (d === ')' || d === ']' || d === '}') {
+            depth--;
+            if (depth === 0) break;
+          }
+          j++;
+        }
+        if (j >= n) fail('f 문자열 안의 ‘{’가 닫히지 않았습니다.', line, 'syntax');
+        var inner = raw.slice(i + 1, j);
+        // 서식 지정(:) 또는 변환(!r) 분리 — 괄호 밖 첫 번째
+        var spec = '';
+        var conv = '';
+        var k = 0, q2 = null, dep = 0, cut = -1;
+        while (k < inner.length) {
+          var e = inner[k];
+          if (q2) {
+            if (e === '\\') { k += 2; continue; }
+            if (e === q2) q2 = null;
+            k++; continue;
+          }
+          if (e === '"' || e === "'") { q2 = e; k++; continue; }
+          if (e === '(' || e === '[' || e === '{') dep++;
+          else if (e === ')' || e === ']' || e === '}') dep--;
+          else if (dep === 0 && e === ':') { cut = k; break; }
+          else if (dep === 0 && e === '!' && /[rsa]/.test(inner[k + 1] || '')
+                   && (k + 2 >= inner.length || inner[k + 2] === ':')) { cut = k; break; }
+          k++;
+        }
+        var exprSrc;
+        if (cut < 0) {
+          exprSrc = inner;
+        } else if (inner[cut] === '!') {
+          exprSrc = inner.slice(0, cut);
+          conv = inner.slice(cut + 1, cut + 2);
+          var after = inner.slice(cut + 2);
+          if (after[0] === ':') spec = after.slice(1);
+          else if (after !== '') fail('f 문자열의 ‘!’ 뒤에는 r·s만 쓸 수 있습니다.', line, 'syntax');
+        } else {
+          exprSrc = inner.slice(0, cut);
+          spec = inner.slice(cut + 1);
+        }
+        if (!exprSrc.trim()) fail('f 문자열의 ‘{ }’ 안에 값이 비어 있습니다.', line, 'syntax');
+        flush();
+        var ast = parseExprSource(exprSrc, line);
+        parts.push({ e: ast, spec: spec, conv: conv });
+        i = j + 1;
+        continue;
+      }
+      if (c === '}') {
+        if (raw[i + 1] === '}') { buf += '}'; i += 2; continue; }
+        fail('f 문자열 안에 짝이 맞지 않는 ‘}’가 있습니다. (‘}}’로 쓰면 글자 그대로 나옵니다)', line, 'syntax');
+      }
+      buf += c;
+      i++;
+    }
+    flush();
+    return parts;
+  }
+
+  function parseExprSource(src, line) {
+    var toks;
+    try {
+      toks = tokenize(src.replace(/^[ \t\n]+/, ''));
+    } catch (e) {
+      if (e && e.name === 'HanpyError') fail('f 문자열 안의 식을 읽을 수 없습니다: ' + e.message, line, 'syntax');
+      throw e;
+    }
+    for (var i = 0; i < toks.length; i++) toks[i].line = line;
+    var p = new Parser(toks);
+    var e2 = p.parseExpr();
+    if (!p.check('EOF') && !p.check('NEWLINE')) {
+      fail('f 문자열 안의 식을 읽을 수 없습니다. (‘’ 안의 계산식을 확인해 주세요)', line, 'syntax');
+    }
+    return e2;
+  }
+
+  function decodeEscapes(s, isRaw) {
+    if (isRaw || s.indexOf('\\') < 0) return s;
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (c !== '\\') { out += c; continue; }
+      var d = s[++i];
+      if (d === undefined) { out += '\\'; break; }
+      switch (d) {
+        case 'n': out += '\n'; break;
+        case 't': out += '\t'; break;
+        case 'r': out += '\r'; break;
+        case '\\': out += '\\'; break;
+        case '"': out += '"'; break;
+        case "'": out += "'"; break;
+        case '0': out += '\0'; break;
+        case 'a': out += '\x07'; break;
+        case 'b': out += '\b'; break;
+        case 'f': out += '\f'; break;
+        case 'v': out += '\v'; break;
+        case '\n': break;
+        case 'x': out += String.fromCharCode(parseInt(s.substr(i + 1, 2), 16) || 0); i += 2; break;
+        case 'u': out += String.fromCharCode(parseInt(s.substr(i + 1, 4), 16) || 0); i += 4; break;
+        case 'U': out += String.fromCodePoint(parseInt(s.substr(i + 1, 8), 16) || 0); i += 8; break;
+        default: out += '\\' + d;
+      }
+    }
+    return out;
+  }
+
+  function parseNumberText(txt, line) {
+    var s = txt.replace(/_/g, '');
+    var v;
+    if (/^0[xX]/.test(s)) v = parseInt(s.slice(2), 16);
+    else if (/^0[oO]/.test(s)) v = parseInt(s.slice(2), 8);
+    else if (/^0[bB]/.test(s)) v = parseInt(s.slice(2), 2);
+    else v = Number(s);
+    if (isNaN(v)) fail('숫자를 읽을 수 없습니다: ' + txt, line, 'syntax');
+    return v;
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     6. 값 다루기
+     ────────────────────────────────────────────────────────── */
+  function isRange(v) { return !!v && typeof v === 'object' && v.__range === true; }
+  function isFn(v) { return !!v && typeof v === 'object' && v.__fn === true; }
+  function isBuiltin(v) { return !!v && typeof v === 'object' && v.__builtin === true; }
+
+  function Range(start, stop, step, line) {
+    if (step === 0) fail('범위의 간격은 0이 될 수 없습니다.', line, 'value');
+    this.__range = true;
+    this.start = start;
+    this.stop = stop;
+    this.step = step;
+    var len = Math.ceil((stop - start) / step);
+    this.len = len > 0 ? len : 0;
+  }
+
+  function typeName(v) {
+    if (v === null || v === undefined) return '없음';
+    if (typeof v === 'number') return '숫자';
+    if (typeof v === 'boolean') return '참/거짓';
+    if (typeof v === 'string') return '문자열';
+    if (Array.isArray(v)) return '목록';
+    if (isRange(v)) return '범위';
+    if (isFn(v) || isBuiltin(v)) return '함수';
+    return '값';
+  }
+
+  function numStr(n) {
+    if (Number.isNaN(n)) return 'nan';
+    if (!isFinite(n)) return n > 0 ? 'inf' : '-inf';
+    if (Number.isInteger(n)) {
+      if (Object.is(n, -0)) return '0';
+      return String(n);
+    }
+    return String(n);
+  }
+
+  function quoteStr(s) {
+    var out = "'";
+    for (var i = 0; i < s.length; i++) {
+      var c = s[i];
+      if (c === '\\') out += '\\\\';
+      else if (c === "'") out += "\\'";
+      else if (c === '\n') out += '\\n';
+      else if (c === '\t') out += '\\t';
+      else if (c === '\r') out += '\\r';
+      else out += c;
+    }
+    return out + "'";
+  }
+
+  function toStr(v) {
+    if (v === null || v === undefined) return 'None';
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (typeof v === 'number') return numStr(v);
+    if (typeof v === 'string') return v;
+    if (Array.isArray(v)) return '[' + v.map(repr).join(', ') + ']';
+    if (isRange(v)) {
+      if (v.step === 1) return 'range(' + numStr(v.start) + ', ' + numStr(v.stop) + ')';
+      return 'range(' + numStr(v.start) + ', ' + numStr(v.stop) + ', ' + numStr(v.step) + ')';
+    }
+    if (isFn(v)) return '<함수 ' + v.name + '>';
+    if (isBuiltin(v)) return '<내장 함수 ' + v.name + '>';
+    return String(v);
+  }
+
+  function repr(v) {
+    if (typeof v === 'string') return quoteStr(v);
+    if (Array.isArray(v)) return '[' + v.map(repr).join(', ') + ']';
+    return toStr(v);
+  }
+
+  function truthy(v) {
+    if (v === null || v === undefined || v === false) return false;
+    if (typeof v === 'number') return v !== 0 && !Number.isNaN(v);
+    if (typeof v === 'string') return v.length > 0;
+    if (Array.isArray(v)) return v.length > 0;
+    if (isRange(v)) return v.len > 0;
+    return true;
+  }
+
+  function pyEq(a, b) {
+    if (a === b) return true;
+    var an = (typeof a === 'boolean' || typeof a === 'number');
+    var bn = (typeof b === 'boolean' || typeof b === 'number');
+    if (an && bn) return Number(a) === Number(b);
+    if (Array.isArray(a) && Array.isArray(b)) {
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) if (!pyEq(a[i], b[i])) return false;
+      return true;
+    }
+    return false;
+  }
+
+  function typePair(a, b) {
+    return '‘' + typeName(a) + '’와(과) ‘' + typeName(b) + '’';
+  }
+
+  /* ──────────────────────────────────────────────────────────
+     7. 실행기
+     ────────────────────────────────────────────────────────── */
+  function Env(parent) {
+    this.vars = new Map();
+    this.parent = parent || null;
+  }
+  Env.prototype.has = function (name) {
+    var e = this;
+    while (e) {
+      if (e.vars.has(name)) return true;
+      e = e.parent;
+    }
+    return false;
+  };
+  Env.prototype.get = function (name) {
+    var e = this;
+    while (e) {
+      if (e.vars.has(name)) return e.vars.get(name);
+      e = e.parent;
+    }
+    return undefined;
+  };
+  Env.prototype.define = function (name, v) { this.vars.set(name, v); };
+
+  var BREAK = { __signal: 'break' };
+  var CONTINUE = { __signal: 'continue' };
+  function ReturnSignal(value) { this.__signal = 'return'; this.value = value; }
+
+  function Interp(source, options) {
+    var o = options || {};
+    this.source = source;
+    this.maxSteps = o.maxSteps || 2000000;
+    this.timeLimit = o.timeLimit || 3000;
+    this.maxOutput = o.maxOutput || 20000;
+    this.maxDepth = o.maxDepth || 180;
+    this.steps = 0;
+    this.t0 = 0;
+    this.depth = 0;
+    this.out = [];
+    this.outLen = 0;
+    this.line = 1;
+    this.globalEnv = null;
+  }
+
+  Interp.prototype.tick = function (line) {
+    if (line) this.line = line;
+    this.steps++;
+    if (this.steps > this.maxSteps) {
+      fail('실행이 너무 많아 멈췄습니다. 반복이 끝나는 조건인지 확인해 보세요.', this.line, 'limit');
+    }
+    if ((this.steps & 255) === 0 && Date.now() - this.t0 > this.timeLimit) {
+      fail('실행이 ' + Math.round(this.timeLimit / 1000) + '초를 넘어 멈췄습니다. 반복이 끝나는지 확인해 보세요.', this.line, 'limit');
+    }
+  };
+
+  Interp.prototype.write = function (text) {
+    this.outLen += text.length;
+    if (this.outLen > this.maxOutput) {
+      fail('출력이 너무 많습니다 (2만 자까지). 반복 횟수를 줄여 보세요.', this.line, 'limit');
+    }
+    this.out.push(text);
+  };
+
+  Interp.prototype.text = function () {
+    var s = this.out.join('');
+    if (s.length > this.maxOutput) s = s.slice(0, this.maxOutput) + '…';
+    return s;
+  };
+
+  Interp.prototype.run = function () {
+    var pythonCode = '';
+    var ast;
+    try {
+      pythonCode = translate(this.source);
+      ast = new Parser(tokenize(pythonCode)).parseProgram();
+    } catch (e) {
+      return this.report(e, pythonCode, null, false);
+    }
+
+    this.globalEnv = new Env(null);
+    this.t0 = Date.now();
+
+    var lastValue = null, hasLast = false;
+    try {
+      for (var i = 0; i < ast.length; i++) {
+        var st = ast[i];
+        var v = this.exec(st, this.globalEnv);
+        if (i === ast.length - 1 && st.k === 'Expr') { lastValue = v; hasLast = true; }
+      }
+    } catch (e) {
+      return this.report(e, pythonCode, null, false);
+    }
+    if (hasLast && lastValue === null) hasLast = false;
+    return {
+      ok: true,
+      output: this.text(),
+      pythonCode: pythonCode,
+      lastValue: hasLast ? toStr(lastValue) : null,
+      hasLastValue: hasLast,
+      error: null
+    };
+  };
+
+  Interp.prototype.report = function (e, pythonCode, unused, unused2) {
+    var message, line = null;
+    if (e instanceof HanpyError || (e && e.name === 'HanpyError')) {
+      message = e.message;
+      line = e.line;
+    } else if (e instanceof RangeError) {
+      message = '함수 호출이 너무 깊어 멈췄습니다. 되부름(재귀)이 끝나는지 확인해 보세요.';
+      line = this.line;
+    } else if (e && e.__signal) {
+      message = e.__signal === 'break' ? '‘중단’은 반복문 안에서만 쓸 수 있습니다.'
+        : e.__signal === 'continue' ? '‘계속’은 반복문 안에서만 쓸 수 있습니다.'
+        : '‘반환’은 함수 안에서만 쓸 수 있습니다.';
+      line = this.line;
+    } else {
+      message = '실행 중 알 수 없는 문제가 생겼습니다: ' + (e && e.message ? e.message : String(e));
+      line = this.line;
+    }
+    return {
+      ok: false,
+      output: this.text(),
+      pythonCode: pythonCode || '',
+      lastValue: null,
+      hasLastValue: false,
+      error: { message: message, line: line }
+    };
+  };
+
+  Interp.prototype.execBlock = function (stmts, env) {
+    for (var i = 0; i < stmts.length; i++) this.exec(stmts[i], env);
+  };
+
+  Interp.prototype.exec = function (st, env) {
+    this.tick(st.line);
+    switch (st.k) {
+      case 'Expr':
+        return this.eval(st.e, env);
+
+      case 'Assign': {
+        var v = this.eval(st.value, env);
+        this.assign(st.target, v, env, st.line);
+        return undefined;
+      }
+
+      case 'AugAssign': {
+        if (st.target.k === 'Name') {
+          var cur = this.lookup(st.target, env);
+          var nv = this.binop(st.op, cur, this.eval(st.value, env), st.line);
+          env.define(st.target.id, nv);
+          return undefined;
+        }
+        if (st.target.k === 'Index') {
+          var obj = this.eval(st.target.obj, env);
+          var idx = this.eval(st.target.index, env);
+          var old = this.getIndex(obj, idx, st.line);
+          var nv2 = this.binop(st.op, old, this.eval(st.value, env), st.line);
+          this.setIndex(obj, idx, nv2, st.line);
+          return undefined;
+        }
+        fail('이 자리에는 값을 다시 넣을 수 없습니다.', st.line, 'assign');
+        return undefined;
+      }
+
+      case 'If': {
+        if (truthy(this.eval(st.cond, env))) this.execBlock(st.body, env);
+        else if (st.orelse) this.execBlock(st.orelse, env);
+        return undefined;
+      }
+
+      case 'For': {
+        var items = this.iterate(this.eval(st.iter, env), st.line);
+        for (var i = 0; i < items.length; i++) {
+          this.tick(st.line);
+          env.define(st.target, items[i]);
+          try {
+            this.execBlock(st.body, env);
+          } catch (e) {
+            if (e === BREAK) break;
+            if (e === CONTINUE) continue;
+            throw e;
+          }
+        }
+        return undefined;
+      }
+
+      case 'While': {
+        while (truthy(this.eval(st.cond, env))) {
+          this.tick(st.line);
+          try {
+            this.execBlock(st.body, env);
+          } catch (e) {
+            if (e === BREAK) break;
+            if (e === CONTINUE) continue;
+            throw e;
+          }
+        }
+        return undefined;
+      }
+
+      case 'Def': {
+        env.define(st.name, { __fn: true, name: st.name, params: st.params, body: st.body, env: env, line: st.line });
+        return undefined;
+      }
+
+      case 'Return':
+        throw new ReturnSignal(st.value ? this.eval(st.value, env) : null);
+
+      case 'Break': throw BREAK;
+      case 'Continue': throw CONTINUE;
+      case 'Pass': return undefined;
+    }
+    fail('알 수 없는 문장입니다.', st.line, 'syntax');
+    return undefined;
+  };
+
+  Interp.prototype.assign = function (target, v, env, line) {
+    if (target.k === 'Name') { env.define(target.id, v); return; }
+    if (target.k === 'Index') {
+      var obj = this.eval(target.obj, env);
+      var idx = this.eval(target.index, env);
+      this.setIndex(obj, idx, v, line);
+      return;
+    }
+    fail('‘=’ 왼쪽에는 변수 이름이나 목록의 자리를 써 주세요.', line, 'assign');
+  };
+
+  Interp.prototype.lookup = function (n, env) {
+    if (env.has(n.id)) return env.get(n.id);
+    if (Object.prototype.hasOwnProperty.call(BUILTINS, n.id)) return BUILTINS[n.id];
+    fail('‘' + n.id + '’을(를) 찾을 수 없습니다. 값을 먼저 정했는지, 철자가 맞는지 확인해 보세요.', n.line, 'name');
+    return null;
+  };
+
+  Interp.prototype.eval = function (n, env) {
+    switch (n.k) {
+      case 'Num': return n.v;
+      case 'Const': return n.v;
+      case 'Str': return this.evalStr(n, env);
+      case 'Name': return this.lookup(n, env);
+      case 'List': {
+        var arr = [];
+        for (var i = 0; i < n.items.length; i++) arr.push(this.eval(n.items[i], env));
+        return arr;
+      }
+      case 'Bin':
+        return this.binop(n.op, this.eval(n.l, env), this.eval(n.r, env), n.line);
+      case 'Unary': {
+        var v = this.eval(n.e, env);
+        if (n.op === 'not') return !truthy(v);
+        if (typeof v !== 'number') fail('‘' + n.op + '’는 숫자에만 쓸 수 있습니다. (' + typeName(v) + ')', n.line, 'type');
+        if (n.op === '-') return -v;
+        if (n.op === '+') return v;
+        return ~v;
+      }
+      case 'Bool': {
+        var last = null;
+        if (n.op === 'and') {
+          for (var a = 0; a < n.vals.length; a++) {
+            last = this.eval(n.vals[a], env);
+            if (!truthy(last)) return last;
+          }
+          return last;
+        }
+        for (var b = 0; b < n.vals.length; b++) {
+          last = this.eval(n.vals[b], env);
+          if (truthy(last)) return last;
+        }
+        return last;
+      }
+      case 'Compare': {
+        var left = this.eval(n.first, env);
+        for (var c = 0; c < n.ops.length; c++) {
+          var right = this.eval(n.rights[c], env);
+          if (!this.compare(n.ops[c], left, right, n.line)) return false;
+          left = right;
+        }
+        return true;
+      }
+      case 'IfExp':
+        return truthy(this.eval(n.cond, env)) ? this.eval(n.a, env) : this.eval(n.b, env);
+      case 'ListComp':
+        return this.evalListComp(n, env);
+      case 'Call': {
+        var fn = this.eval(n.fn, env);
+        var args = [];
+        for (var k = 0; k < n.args.length; k++) args.push(this.eval(n.args[k], env));
+        var kwargs = {};
+        for (var m = 0; m < n.kwargs.length; m++) {
+          kwargs[n.kwargs[m].name] = this.eval(n.kwargs[m].value, env);
+        }
+        return this.call(fn, args, kwargs, n.line, n.fn);
+      }
+      case 'Attr':
+        return this.getAttr(this.eval(n.obj, env), n.name, n.line);
+      case 'Index':
+        return this.getIndex(this.eval(n.obj, env), this.eval(n.index, env), n.line);
+      case 'Slice': {
+        var seq = this.eval(n.obj, env);
+        var lo = n.lower ? this.eval(n.lower, env) : null;
+        var hi = n.upper ? this.eval(n.upper, env) : null;
+        var stp = n.step ? this.eval(n.step, env) : null;
+        return this.slice(seq, lo, hi, stp, n.line);
+      }
+    }
+    fail('알 수 없는 식입니다.', n.line, 'syntax');
+    return null;
+  };
+
+  Interp.prototype.evalStr = function (n, env) {
+    var out = '';
+    for (var i = 0; i < n.parts.length; i++) {
+      var p = n.parts[i];
+      if (p.s !== undefined) out += p.s;
+      else {
+        var v = this.eval(p.e, env);
+        if (p.conv === 'r' || p.conv === 'a') v = repr(v);
+        else if (p.conv === 's') v = toStr(v);
+        out += this.applyFormat(v, p.spec, n.line);
+      }
+    }
+    return out;
+  };
+
+  Interp.prototype.evalListComp = function (n, env) {
+    var self = this;
+    var results = [];
+    var scope = new Env(env);
+    function walk(idx) {
+      if (idx >= n.fors.length) {
+        results.push(self.eval(n.elt, scope));
+        return;
+      }
+      var f = n.fors[idx];
+      var items = self.iterate(self.eval(f.iter, scope), n.line);
+      for (var i = 0; i < items.length; i++) {
+        self.tick(n.line);
+        scope.define(f.target, items[i]);
+        var ok = true;
+        for (var j = 0; j < f.ifs.length; j++) {
+          if (!truthy(self.eval(f.ifs[j], scope))) { ok = false; break; }
+        }
+        if (ok) walk(idx + 1);
+      }
+    }
+    walk(0);
+    return results;
+  };
+
+  Interp.prototype.iterate = function (v, line) {
+    if (Array.isArray(v)) return v.slice();
+    if (typeof v === 'string') return Array.from(v);
+    if (isRange(v)) {
+      if (v.len > 1000000) fail('반복 횟수가 너무 많습니다 (100만 번까지). 범위를 줄여 보세요.', line, 'limit');
+      var arr = [];
+      for (var i = 0; i < v.len; i++) arr.push(v.start + i * v.step);
+      return arr;
+    }
+    fail('반복할 수 없는 값입니다. 목록·문자열·범위를 써 주세요. (' + typeName(v) + ')', line, 'type');
+    return [];
+  };
+
+  Interp.prototype.binop = function (op, a, b, line) {
+    if (typeof a === 'boolean' && (typeof b === 'number' || typeof b === 'boolean')) a = Number(a);
+    if (typeof b === 'boolean' && (typeof a === 'number' || typeof a === 'boolean')) b = Number(b);
+    switch (op) {
+      case '+':
+        if (typeof a === 'number' && typeof b === 'number') return a + b;
+        if (typeof a === 'string' && typeof b === 'string') return a + b;
+        if (Array.isArray(a) && Array.isArray(b)) return a.concat(b);
+        if (typeof a === 'string' || typeof b === 'string') {
+          fail(typePair(a, b) + '은(는) ‘+’로 이을 수 없습니다. 숫자를 글자로 바꾸려면 문자열(값)을 쓰세요.', line, 'type');
+        }
+        fail(typePair(a, b) + '은(는) ‘+’로 계산할 수 없습니다.', line, 'type');
+        break;
+
+      case '-':
+        if (typeof a === 'number' && typeof b === 'number') return a - b;
+        if (Array.isArray(a) && Array.isArray(b)) {
+          fail('목록끼리 빼기는 지원하지 않습니다.', line, 'type');
+        }
+        fail(typePair(a, b) + '은(는) ‘-’로 계산할 수 없습니다.', line, 'type');
+        break;
+
+      case '*':
+        if (typeof a === 'number' && typeof b === 'number') return a * b;
+        if (typeof a === 'string' && typeof b === 'number') {
+          if (!Number.isInteger(b) || b < 0) fail('문자열을 반복하려면 0 이상의 정수가 필요합니다.', line, 'type');
+          return a.repeat(Math.min(b, 100000));
+        }
+        if (typeof b === 'string' && typeof a === 'number') {
+          if (!Number.isInteger(a) || a < 0) fail('문자열을 반복하려면 0 이상의 정수가 필요합니다.', line, 'type');
+          return b.repeat(Math.min(a, 100000));
+        }
+        if (Array.isArray(a) && typeof b === 'number') {
+          if (!Number.isInteger(b) || b < 0) fail('목록을 반복하려면 0 이상의 정수가 필요합니다.', line, 'type');
+          var rep = [];
+          for (var i = 0; i < b && rep.length < 200000; i++) rep = rep.concat(a);
+          return rep;
+        }
+        fail(typePair(a, b) + '은(는) ‘*’로 계산할 수 없습니다.', line, 'type');
+        break;
+
+      case '/':
+        if (typeof a !== 'number' || typeof b !== 'number') {
+          fail(typePair(a, b) + '은(는) ‘/’로 나눌 수 없습니다.', line, 'type');
+        }
+        if (b === 0) fail('0으로 나눌 수 없습니다.', line, 'zero');
+        return a / b;
+
+      case '//':
+        if (typeof a !== 'number' || typeof b !== 'number') {
+          fail(typePair(a, b) + '은(는) ‘//’로 나눌 수 없습니다.', line, 'type');
+        }
+        if (b === 0) fail('0으로 나눌 수 없습니다.', line, 'zero');
+        return Math.floor(a / b);
+
+      case '%':
+        if (typeof a !== 'number' || typeof b !== 'number') {
+          fail(typePair(a, b) + '은(는) ‘%’로 계산할 수 없습니다.', line, 'type');
+        }
+        if (b === 0) fail('0으로 나눌 수 없습니다. (나머지를 구할 수 없습니다)', line, 'zero');
+        return ((a % b) + b) % b;
+
+      case '**': {
+        if (typeof a !== 'number' || typeof b !== 'number') {
+          fail(typePair(a, b) + '은(는) ‘**’로 계산할 수 없습니다.', line, 'type');
+        }
+        var r = Math.pow(a, b);
+        if (!isFinite(r)) fail('계산 결과가 너무 커졌습니다.', line, 'value');
+        return r;
+      }
+
+      case '&':
+      case '|':
+      case '^':
+      case '<<':
+      case '>>':
+        if (typeof a !== 'number' || typeof b !== 'number') {
+          fail(typePair(a, b) + '은(는) 비트 계산을 할 수 없습니다.', line, 'type');
+        }
+        if (op === '&') return a & b;
+        if (op === '|') return a | b;
+        if (op === '^') return a ^ b;
+        if (op === '<<') return a << b;
+        return a >> b;
+    }
+    fail('‘' + op + '’ 계산은 지원하지 않습니다.', line, 'syntax');
+    return null;
+  };
+
+  Interp.prototype.compare = function (op, a, b, line) {
+    switch (op) {
+      case '==': return pyEq(a, b);
+      case '!=': return !pyEq(a, b);
+      case 'is': return a === b || (typeof a === 'boolean' && typeof b === 'boolean' && a === b);
+      case 'is not': return !(a === b);
+      case 'in': return this.contains(b, a, line);
+      case 'not in': return !this.contains(b, a, line);
+    }
+    var an = (typeof a === 'number' || typeof a === 'boolean');
+    var bn = (typeof b === 'number' || typeof b === 'boolean');
+    if (an && bn) {
+      var x = Number(a), y = Number(b);
+      return op === '<' ? x < y : op === '<=' ? x <= y : op === '>' ? x > y : x >= y;
+    }
+    if (typeof a === 'string' && typeof b === 'string') {
+      return op === '<' ? a < b : op === '<=' ? a <= b : op === '>' ? a > b : a >= b;
+    }
+    if (Array.isArray(a) && Array.isArray(b)) {
+      for (var i = 0; i < Math.min(a.length, b.length); i++) {
+        if (pyEq(a[i], b[i])) continue;
+        return this.compare(op, a[i], b[i], line);
+      }
+      return op === '<' ? a.length < b.length : op === '<=' ? a.length <= b.length
+        : op === '>' ? a.length > b.length : a.length >= b.length;
+    }
+    fail(typePair(a, b) + '은(는) ‘' + op + '’로 비교할 수 없습니다.', line, 'type');
+    return false;
+  };
+
+  Interp.prototype.contains = function (container, item, line) {
+    if (typeof container === 'string') {
+      if (typeof item !== 'string') fail('문자열 안에서 찾으려면 글자가 필요합니다. (' + typeName(item) + ')', line, 'type');
+      return container.indexOf(item) >= 0;
+    }
+    if (Array.isArray(container)) {
+      for (var i = 0; i < container.length; i++) if (pyEq(container[i], item)) return true;
+      return false;
+    }
+    if (isRange(container)) {
+      if (typeof item !== 'number') return false;
+      if (container.step > 0) {
+        return item >= container.start && item < container.stop && (item - container.start) % container.step === 0;
+      }
+      return item <= container.start && item > container.stop && (item - container.start) % container.step === 0;
+    }
+    fail('‘안에서’는 목록·문자열·범위에만 쓸 수 있습니다. (' + typeName(container) + ')', line, 'type');
+    return false;
+  };
+
+  Interp.prototype.getIndex = function (obj, idx, line) {
+    if (typeof idx !== 'number' || !Number.isInteger(idx)) {
+      fail('목록의 자리 번호는 정수여야 합니다. (' + typeName(idx) + ')', line, 'type');
+    }
+    if (typeof obj === 'string') {
+      var chars = Array.from(obj);
+      var i2 = idx < 0 ? chars.length + idx : idx;
+      if (i2 < 0 || i2 >= chars.length) {
+        fail('문자열 범위를 벗어났습니다. (길이 ' + chars.length + ', 요청한 번호 ' + idx + ') 번호는 0부터 시작합니다.', line, 'index');
+      }
+      return chars[i2];
+    }
+    if (Array.isArray(obj)) {
+      var i3 = idx < 0 ? obj.length + idx : idx;
+      if (i3 < 0 || i3 >= obj.length) {
+        fail('목록 범위를 벗어났습니다. (길이 ' + obj.length + ', 요청한 번호 ' + idx + ') 번호는 0부터 시작합니다.', line, 'index');
+      }
+      return obj[i3];
+    }
+    if (isRange(obj)) {
+      var i4 = idx < 0 ? obj.len + idx : idx;
+      if (i4 < 0 || i4 >= obj.len) fail('범위를 벗어난 번호입니다: ' + idx, line, 'index');
+      return obj.start + i4 * obj.step;
+    }
+    fail('‘[ ]’로 값을 꺼낼 수 없는 값입니다. (' + typeName(obj) + ')', line, 'type');
+    return null;
+  };
+
+  Interp.prototype.setIndex = function (obj, idx, v, line) {
+    if (typeof idx !== 'number' || !Number.isInteger(idx)) {
+      fail('목록의 자리 번호는 정수여야 합니다.', line, 'type');
+    }
+    if (Array.isArray(obj)) {
+      var i = idx < 0 ? obj.length + idx : idx;
+      if (i < 0 || i >= obj.length) {
+        fail('목록 범위를 벗어났습니다. (길이 ' + obj.length + ', 요청한 번호 ' + idx + ')', line, 'index');
+      }
+      obj[i] = v;
+      return;
+    }
+    if (typeof obj === 'string') fail('문자열은 글자 하나를 바꿀 수 없습니다. 새 문자열을 만들어 주세요.', line, 'type');
+    fail('이 값의 자리에 값을 넣을 수 없습니다. (' + typeName(obj) + ')', line, 'type');
+  };
+
+  Interp.prototype.slice = function (obj, lower, upper, step, line) {
+    var isStr = typeof obj === 'string';
+    var arr;
+    if (isStr) arr = Array.from(obj);
+    else if (Array.isArray(obj)) arr = obj;
+    else fail('‘[ : ]’는 목록과 문자열에만 쓸 수 있습니다. (' + typeName(obj) + ')', line, 'type');
+
+    var st = step === null ? 1 : step;
+    if (typeof st !== 'number' || !Number.isInteger(st)) fail('간격은 정수여야 합니다.', line, 'type');
+    if (st === 0) fail('간격은 0이 될 수 없습니다.', line, 'value');
+
+    var len = arr.length;
+    var lo, hi;
+    if (st > 0) {
+      lo = lower === null ? 0 : lower;
+      hi = upper === null ? len : upper;
+      if (lo < 0) lo += len;
+      if (hi < 0) hi += len;
+      lo = Math.max(0, Math.min(len, lo));
+      hi = Math.max(0, Math.min(len, hi));
+    } else {
+      lo = lower === null ? len - 1 : lower;
+      hi = upper === null ? -len - 1 : upper;
+      if (lo < 0) lo += len;
+      if (hi < 0) hi += len;
+      lo = Math.max(-1, Math.min(len - 1, lo));
+      hi = Math.max(-1, Math.min(len - 1, hi));
+    }
+    var out = [];
+    if (st > 0) {
+      for (var i = lo; i < hi; i += st) out.push(arr[i]);
+    } else {
+      for (var j = lo; j > hi; j += st) out.push(arr[j]);
+    }
+    return isStr ? out.join('') : out;
+  };
+
+  Interp.prototype.call = function (fn, args, kwargs, line, callee) {
+    if (isFn(fn)) return this.callUser(fn, args, kwargs, line);
+    if (isBuiltin(fn)) return fn.fn(this, args, kwargs, line);
+
+    var name = callee && callee.k === 'Name' ? '‘' + callee.id + '’' : '이 값';
+    fail(name + '은(는) 함수가 아닙니다. (' + typeName(fn) + ')', line, 'type');
+    return null;
+  };
+
+  Interp.prototype.callUser = function (fn, args, kwargs, line) {
+    if (this.depth >= this.maxDepth) {
+      fail('함수 ‘' + fn.name + '’이(가) 너무 깊이 자기를 불렀습니다. 되부름(재귀)이 끝나는지 확인해 보세요.', line, 'limit');
+    }
+    if (args.length > fn.params.length) {
+      fail('‘' + fn.name + '’ 함수는 인자를 ' + fn.params.length + '개까지 받습니다. (' + args.length + '개를 주었습니다)', line, 'type');
+    }
+    var local = new Env(fn.env);
+    for (var i = 0; i < fn.params.length; i++) {
+      var p = fn.params[i];
+      if (i < args.length) {
+        local.define(p.name, args[i]);
+      } else if (Object.prototype.hasOwnProperty.call(kwargs, p.name)) {
+        local.define(p.name, kwargs[p.name]);
+      } else if (p.def) {
+        local.define(p.name, this.eval(p.def, local));
+      } else {
+        fail('‘' + fn.name + '’ 함수에 ‘' + p.name + '’ 값을 주지 않았습니다.', line, 'type');
+      }
+    }
+    this.depth++;
+    try {
+      this.execBlock(fn.body, local);
+    } catch (e) {
+      if (e && e.__signal === 'return') return e.value;
+      throw e;
+    } finally {
+      this.depth--;
+    }
+    return null;
+  };
+
+  /* ── 서식 ───────────────────────────────────────────────── */
+  Interp.prototype.applyFormat = function (v, spec, line) {
+    if (!spec) return toStr(v);
+
+    var fill = ' ', align = null, width = 0, comma = false, prec = null, type = '';
+    var i = 0;
+    if (spec.length >= 2 && '<^>'.indexOf(spec[1]) >= 0) { fill = spec[0]; align = spec[1]; i = 2; }
+    else if ('<^>'.indexOf(spec[0]) >= 0) { align = spec[0]; i = 1; }
+
+    var zero = false;
+    if (spec[i] === '0') { zero = true; i++; }
+    var w = '';
+    while (i < spec.length && /[0-9]/.test(spec[i])) { w += spec[i]; i++; }
+    if (w) width = parseInt(w, 10);
+    if (spec[i] === ',') { comma = true; i++; }
+    if (spec[i] === '.') {
+      i++;
+      var p = '';
+      while (i < spec.length && /[0-9]/.test(spec[i])) { p += spec[i]; i++; }
+      prec = p ? parseInt(p, 10) : 0;
+    }
+    type = spec.slice(i);
+
+    var text;
+    if (type === 's' || (typeof v === 'string' && !type)) {
+      text = toStr(v);
+      if (prec !== null) text = text.slice(0, prec);
+    } else if (typeof v === 'number' || typeof v === 'boolean') {
+      var num = Number(v);
+      if (type === 'd') {
+        text = String(Math.trunc(num));
+      } else if (type === 'f' || type === 'F') {
+        text = num.toFixed(prec === null ? 6 : prec);
+      } else if (type === 'e') {
+        text = num.toExponential(prec === null ? 6 : prec);
+      } else if (type === '%') {
+        text = (num * 100).toFixed(prec === null ? 6 : prec) + '%';
+      } else if (type === 'x' || type === 'X' || type === 'o' || type === 'b') {
+        var base = type === 'x' || type === 'X' ? 16 : type === 'o' ? 8 : 2;
+        text = Math.trunc(num).toString(base);
+        if (type === 'X') text = text.toUpperCase();
+      } else if (prec !== null) {
+        text = num.toFixed(prec);
+      } else {
+        text = toStr(num);
+      }
+      if (comma) text = addCommas(text);
+    } else {
+      text = toStr(v);
+      if (prec !== null) text = text.slice(0, prec);
+    }
+
+    if (width > text.length) {
+      var pad = width - text.length;
+      if (zero && align === null && (typeof v === 'number' || typeof v === 'boolean')) {
+        var sign = '';
+        if (text[0] === '-' || text[0] === '+') { sign = text[0]; text = text.slice(1); }
+        text = sign + repeat('0', pad) + text;
+      } else {
+        var al = align || (typeof v === 'number' ? '>' : '<');
+        if (al === '>') text = repeat(fill, pad) + text;
+        else if (al === '^') {
+          var left = Math.floor(pad / 2);
+          text = repeat(fill, left) + text + repeat(fill, pad - left);
+        } else text = text + repeat(fill, pad);
+      }
+    }
+    return text;
+  };
+
+  function repeat(s, n) {
+    var out = '';
+    for (var i = 0; i < n; i++) out += s;
+    return out;
+  }
+
+  function addCommas(s) {
+    var neg = s[0] === '-';
+    if (neg) s = s.slice(1);
+    var dot = s.indexOf('.');
+    var head = dot >= 0 ? s.slice(0, dot) : s;
+    var tail = dot >= 0 ? s.slice(dot) : '';
+    var out = '';
+    for (var i = 0; i < head.length; i++) {
+      if (i > 0 && (head.length - i) % 3 === 0) out += ',';
+      out += head[i];
+    }
+    return (neg ? '-' : '') + out + tail;
+  }
+
+  /* ── 속성 / 메서드 ──────────────────────────────────────── */
+  Interp.prototype.getAttr = function (obj, name, line) {
+    if (typeof obj === 'string') {
+      var sm = STR_METHODS[name];
+      if (sm) return this.bindMethod(obj, sm, line);
+      fail('문자열에는 ‘' + name + '’ 기능이 없습니다. (join, split, upper, replace 등)', line, 'attr');
+    }
+    if (Array.isArray(obj)) {
+      var lm = LIST_METHODS[name];
+      if (lm) return this.bindMethod(obj, lm, line);
+      fail('목록에는 ‘' + name + '’ 기능이 없습니다. (append, sort, reverse, pop 등을 써 보세요)', line, 'attr');
+    }
+    if (isRange(obj)) {
+      if (name === 'count' || name === 'index') fail('범위에는 ‘' + name + '’ 기능이 없습니다. 목록으로 바꿔 보세요.', line, 'attr');
+    }
+    fail(typeName(obj) + '에는 ‘' + name + '’ 기능이 없습니다.', line, 'attr');
+    return null;
+  };
+
+  Interp.prototype.bindMethod = function (obj, fn, line) {
+    return {
+      __builtin: true,
+      name: 'method',
+      fn: function (it, args, kwargs) { return fn(it, obj, args, kwargs, line); }
+    };
+  };
+
+  function needStr(v, line, what) {
+    if (typeof v !== 'string') fail(what + '은(는) 문자열이어야 합니다. (' + typeName(v) + ')', line, 'type');
+    return v;
+  }
+  function needInt(v, line, what) {
+    if (typeof v !== 'number' || !Number.isInteger(v)) fail(what + '은(는) 정수여야 합니다.', line, 'type');
+    return v;
+  }
+
+  var STR_METHODS = {
+    join: function (it, s, args, kwargs, line) {
+      var it = args[0];
+      if (it === undefined) fail('join 안에 무엇을 이을지 적어 주세요. 예) " ".join(목록)', line, 'type');
+      var items = Array.isArray(it) ? it : (typeof it === 'string' ? Array.from(it) : null);
+      if (!items) fail('join에는 목록이나 문자열을 넣어 주세요.', line, 'type');
+      for (var i = 0; i < items.length; i++) {
+        if (typeof items[i] !== 'string') fail('join 안에는 글자만 넣을 수 있습니다. (' + i + '번째 값이 ' + typeName(items[i]) + ')', line, 'type');
+      }
+      return items.join(s);
+    },
+    split: function (it, s, args, kwargs, line) {
+      var sep = args.length ? args[0] : null;
+      if (sep === null || sep === undefined) {
+        var t = s.trim();
+        return t ? t.split(/\s+/) : [];
+      }
+      needStr(sep, line, 'split의 구분자');
+      if (sep === '') fail('split의 구분자는 비워 둘 수 없습니다.', line, 'value');
+      return s.split(sep);
+    },
+    upper: function (it, s) { return s.toUpperCase(); },
+    lower: function (it, s) { return s.toLowerCase(); },
+    strip: function (it, s, args, kwargs, line) { return trimChars(s, args[0], true, true, line); },
+    lstrip: function (it, s, args, kwargs, line) { return trimChars(s, args[0], true, false, line); },
+    rstrip: function (it, s, args, kwargs, line) { return trimChars(s, args[0], false, true, line); },
+    replace: function (it, s, args, kwargs, line) {
+      needStr(args[0], line, 'replace의 찾을 글자');
+      needStr(args[1], line, 'replace의 바꿀 글자');
+      var out = s.split(args[0]).join(args[1]);
+      return out;
+    },
+    startswith: function (it, s, args, kwargs, line) {
+      var p = args[0];
+      if (Array.isArray(p)) {
+        for (var i = 0; i < p.length; i++) if (s.startsWith(needStr(p[i], line, 'startswith의 값'))) return true;
+        return false;
+      }
+      return s.startsWith(needStr(p, line, 'startswith의 값'));
+    },
+    endswith: function (it, s, args, kwargs, line) {
+      var p = args[0];
+      if (Array.isArray(p)) {
+        for (var i = 0; i < p.length; i++) if (s.endsWith(needStr(p[i], line, 'endswith의 값'))) return true;
+        return false;
+      }
+      return s.endsWith(needStr(p, line, 'endswith의 값'));
+    },
+    count: function (it, s, args, kwargs, line) {
+      needStr(args[0], line, 'count의 값');
+      if (args[0] === '') return Array.from(s).length + 1;
+      var n = 0, i = 0;
+      while ((i = s.indexOf(args[0], i)) >= 0) { n++; i += args[0].length; }
+      return n;
+    },
+    find: function (it, s, args, kwargs, line) {
+      needStr(args[0], line, 'find의 값');
+      var i = s.indexOf(args[0], args.length > 1 ? args[1] : 0);
+      return i;
+    },
+    index: function (it, s, args, kwargs, line) {
+      needStr(args[0], line, 'index의 값');
+      var i = s.indexOf(args[0]);
+      if (i < 0) fail('‘' + args[0] + '’을(를) 문자열에서 찾지 못했습니다.', line, 'value');
+      return i;
+    },
+    zfill: function (it, s, args, kwargs, line) {
+      var w = needInt(args[0], line, 'zfill의 길이');
+      if (s.length >= w) return s;
+      var sign = s[0] === '-' || s[0] === '+' ? s[0] : '';
+      var body = sign ? s.slice(1) : s;
+      return sign + repeat('0', w - s.length) + body;
+    },
+    center: function (it, s, args, kwargs, line) {
+      return padStr(s, args, line, 'center');
+    },
+    ljust: function (it, s, args, kwargs, line) { return padStr(s, args, line, 'ljust'); },
+    rjust: function (it, s, args, kwargs, line) { return padStr(s, args, line, 'rjust'); },
+    title: function (it, s) { return s.replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); },
+    capitalize: function (it, s) { return s.length ? s[0].toUpperCase() + s.slice(1).toLowerCase() : s; },
+    swapcase: function (it, s) {
+      return Array.from(s).map(function (c) {
+        var u = c.toUpperCase(), l = c.toLowerCase();
+        return c === u ? l : u;
+      }).join('');
+    },
+    isdigit: function (it, s) { return s.length > 0 && /^[0-9]+$/.test(s); },
+    isalpha: function (it, s) { return s.length > 0 && /^[^\s0-9]+$/.test(s); },
+    isspace: function (it, s) { return s.length > 0 && /^\s+$/.test(s); },
+    splitlines: function (it, s) {
+      if (!s) return [];
+      var parts = s.split(/\r\n|\r|\n/);
+      if (parts.length && parts[parts.length - 1] === '') parts.pop();
+      return parts;
+    },
+    format: function (it, s, args, kwargs, line) {
+      var auto = 0;
+      return s.replace(/\{([^{}]*)\}/g, function (m, key) {
+        if (key === '') return toStr(args[auto++]);
+        if (/^\d+$/.test(key)) {
+          var i = parseInt(key, 10);
+          if (i >= args.length) fail('format에 ' + i + '번째 값이 없습니다.', line, 'value');
+          return toStr(args[i]);
+        }
+        return m;
+      });
+    }
+  };
+
+  function trimChars(s, chars, left, right, line) {
+    var set = null;
+    if (chars !== undefined && chars !== null) {
+      set = new Set(Array.from(needStr(chars, line, 'strip의 글자들')));
+    }
+    var arr = Array.from(s);
+    var i = 0, j = arr.length - 1;
+    function isTrim(c) { return set ? set.has(c) : /\s/.test(c); }
+    if (left) while (i <= j && isTrim(arr[i])) i++;
+    if (right) while (j >= i && isTrim(arr[j])) j--;
+    return arr.slice(i, j + 1).join('');
+  }
+
+  function padStr(s, args, line, kind) {
+    var w = needInt(args[0], line, kind + '의 길이');
+    var fill = args.length > 1 ? needStr(args[1], line, kind + '의 채울 글자') : ' ';
+    if (!fill) fail('채울 글자는 비워 둘 수 없습니다.', line, 'value');
+    var pad = w - s.length;
+    if (pad <= 0) return s;
+    if (kind === 'ljust') return s + repeat(fill, pad);
+    if (kind === 'rjust') return repeat(fill, pad) + s;
+    var left = Math.floor(pad / 2);
+    return repeat(fill, left) + s + repeat(fill, pad - left);
+  }
+
+  var LIST_METHODS = {
+    append: function (it, a, args, kwargs, line) {
+      if (!args.length) fail('append 안에 넣을 값을 적어 주세요.', line, 'type');
+      a.push(args[0]);
+      return null;
+    },
+    extend: function (it, a, args, kwargs, line) {
+      var it = args[0];
+      if (Array.isArray(it)) { for (var i = 0; i < it.length; i++) a.push(it[i]); }
+      else if (typeof it === 'string') { var cs = Array.from(it); for (var j = 0; j < cs.length; j++) a.push(cs[j]); }
+      else fail('extend에는 목록이나 문자열을 넣어 주세요.', line, 'type');
+      return null;
+    },
+    insert: function (it, a, args, kwargs, line) {
+      var i = needInt(args[0], line, 'insert의 자리');
+      if (i < 0) i = Math.max(0, a.length + i);
+      if (i > a.length) i = a.length;
+      a.splice(i, 0, args[1]);
+      return null;
+    },
+    remove: function (it, a, args, kwargs, line) {
+      for (var i = 0; i < a.length; i++) {
+        if (pyEq(a[i], args[0])) { a.splice(i, 1); return null; }
+      }
+      fail('목록에서 ‘' + toStr(args[0]) + '’을(를) 찾지 못했습니다.', line, 'value');
+    },
+    pop: function (it, a, args, kwargs, line) {
+      if (!a.length) fail('빈 목록에서는 꺼낼 값이 없습니다.', line, 'value');
+      var i = args.length ? needInt(args[0], line, 'pop의 자리') : a.length - 1;
+      if (i < 0) i += a.length;
+      if (i < 0 || i >= a.length) fail('목록 범위를 벗어났습니다. (길이 ' + a.length + ')', line, 'index');
+      return a.splice(i, 1)[0];
+    },
+    index: function (it, a, args, kwargs, line) {
+      for (var i = 0; i < a.length; i++) if (pyEq(a[i], args[0])) return i;
+      fail('목록에서 ‘' + toStr(args[0]) + '’을(를) 찾지 못했습니다.', line, 'value');
+      return -1;
+    },
+    count: function (it, a, args) {
+      var n = 0;
+      for (var i = 0; i < a.length; i++) if (pyEq(a[i], args[0])) n++;
+      return n;
+    },
+    sort: function (it, a, args, kwargs, line) {
+      a.sort(function (x, y) {
+        return it.compare('<', x, y, line) ? -1 : it.compare('>', x, y, line) ? 1 : 0;
+      });
+      if (kwargs && kwargs.reverse && truthy(kwargs.reverse)) a.reverse();
+      return null;
+    },
+    reverse: function (it, a) { a.reverse(); return null; },
+    clear: function (it, a) { a.length = 0; return null; },
+    copy: function (it, a) { return a.slice(); }
+  };
+
+  /* ── 내장 함수 ──────────────────────────────────────────── */
+  var BUILTINS = {};
+
+  function defBuiltin(name, fn) {
+    BUILTINS[name] = { __builtin: true, name: name, fn: fn };
+  }
+
+  function checkArgs(name, args, min, max, line) {
+    if (args.length < min || args.length > max) {
+      fail('‘' + name + '’에는 값이 ' + (min === max ? min : min + '~' + max) + '개 필요합니다. (' + args.length + '개를 주었습니다)', line, 'type');
+    }
+  }
+
+  defBuiltin('print', function (it, args, kwargs, line) {
+    var sep = kwargs.sep !== undefined ? toStr(kwargs.sep) : ' ';
+    var end = kwargs.end !== undefined ? toStr(kwargs.end) : '\n';
+    it.write(args.map(toStr).join(sep) + end);
+    return null;
+  });
+
+  defBuiltin('len', function (it, args, kwargs, line) {
+    checkArgs('길이', args, 1, 1, line);
+    var v = args[0];
+    if (typeof v === 'string') return Array.from(v).length;
+    if (Array.isArray(v)) return v.length;
+    if (isRange(v)) return v.len;
+    fail('‘길이’는 목록·문자열·범위에만 쓸 수 있습니다. (' + typeName(v) + ')', line, 'type');
+  });
+
+  defBuiltin('sum', function (it, args, kwargs, line) {
+    checkArgs('합계', args, 1, 2, line);
+    var list = args[0];
+    if (!Array.isArray(list)) {
+      if (isRange(list) || typeof list === 'string') list = it.iterate(list, line);
+      else fail('‘합계’에는 목록이 필요합니다. (' + typeName(list) + ')', line, 'type');
+    }
+    var total = args.length > 1 ? args[1] : 0;
+    for (var i = 0; i < list.length; i++) {
+      if (typeof list[i] !== 'number') {
+        fail('‘합계’는 숫자 목록에만 쓸 수 있습니다. (' + (i + 1) + '번째 값이 ' + typeName(list[i]) + ')', line, 'type');
+      }
+      total += list[i];
+    }
+    return total;
+  });
+
+  defBuiltin('max', function (it, args, kwargs, line) {
+    return minmax(it, args, line, '최대', 1);
+  });
+  defBuiltin('min', function (it, args, kwargs, line) {
+    return minmax(it, args, line, '최소', -1);
+  });
+
+  function minmax(it, args, line, name, dir) {
+    if (!args.length) fail('‘' + name + '’에는 비교할 값이 필요합니다.', line, 'type');
+    var items = args.length === 1 && (Array.isArray(args[0]) || isRange(args[0]) || typeof args[0] === 'string')
+      ? it.iterate(args[0], line) : args;
+    if (!items.length) fail('‘' + name + '’에 빈 목록을 주었습니다.', line, 'value');
+    var best = items[0];
+    for (var i = 1; i < items.length; i++) {
+      if (it.compare(dir > 0 ? '>' : '<', items[i], best, line)) best = items[i];
+    }
+    return best;
+  }
+
+  defBuiltin('sorted', function (it, args, kwargs, line) {
+    checkArgs('정렬', args, 1, 1, line);
+    var arr = it.iterate(args[0], line);
+    arr.sort(function (x, y) {
+      return it.compare('<', x, y, line) ? -1 : it.compare('>', x, y, line) ? 1 : 0;
+    });
+    if (kwargs.reverse && truthy(kwargs.reverse)) arr.reverse();
+    return arr;
+  });
+
+  defBuiltin('int', function (it, args, kwargs, line) {
+    checkArgs('정수', args, 1, 2, line);
+    var v = args[0];
+    if (typeof v === 'number') return Math.trunc(v);
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    if (typeof v === 'string') {
+      var s = v.trim();
+      var base = args.length > 1 ? args[1] : 10;
+      if (!/^[+-]?[0-9]+$/.test(s) && base === 10) {
+        fail('‘' + v + '’은(는) 정수로 바꿀 수 없습니다. (숫자만 있는지 확인하세요)', line, 'value');
+      }
+      var n = base === 10 ? parseInt(s, 10) : parseInt(s, base);
+      if (isNaN(n)) fail('‘' + v + '’은(는) 정수로 바꿀 수 없습니다.', line, 'value');
+      return n;
+    }
+    fail('‘정수’는 숫자나 문자열에만 쓸 수 있습니다. (' + typeName(v) + ')', line, 'type');
+  });
+
+  defBuiltin('float', function (it, args, kwargs, line) {
+    checkArgs('실수', args, 1, 1, line);
+    var v = args[0];
+    if (typeof v === 'number') return v;
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    if (typeof v === 'string') {
+      var s = v.trim();
+      if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(s)) {
+        fail('‘' + v + '’은(는) 실수로 바꿀 수 없습니다.', line, 'value');
+      }
+      return Number(s);
+    }
+    fail('‘실수’는 숫자나 문자열에만 쓸 수 있습니다. (' + typeName(v) + ')', line, 'type');
+  });
+
+  defBuiltin('str', function (it, args, kwargs, line) {
+    checkArgs('문자열', args, 1, 1, line);
+    return toStr(args[0]);
+  });
+
+  defBuiltin('abs', function (it, args, kwargs, line) {
+    checkArgs('절대값', args, 1, 1, line);
+    if (typeof args[0] !== 'number') fail('‘절대값’은 숫자에만 쓸 수 있습니다. (' + typeName(args[0]) + ')', line, 'type');
+    return Math.abs(args[0]);
+  });
+
+  defBuiltin('round', function (it, args, kwargs, line) {
+    checkArgs('반올림', args, 1, 2, line);
+    var v = args[0];
+    if (typeof v !== 'number') fail('‘반올림’은 숫자에만 쓸 수 있습니다.', line, 'type');
+    var digits = args.length > 1 ? args[1] : 0;
+    if (typeof digits !== 'number' || !Number.isInteger(digits)) fail('반올림 자릿수는 정수여야 합니다.', line, 'type');
+    var m = Math.pow(10, digits);
+    var x = v * m;
+    var r = Math.round(x);
+    if (Math.abs(x % 1) === 0.5) { r = 2 * Math.round(x / 2); }
+    return r / m;
+  });
+
+  defBuiltin('list', function (it, args, kwargs, line) {
+    checkArgs('목록', args, 0, 1, line);
+    if (!args.length) return [];
+    return it.iterate(args[0], line);
+  });
+
+  defBuiltin('range', function (it, args, kwargs, line) {
+    checkArgs('범위', args, 1, 3, line);
+    for (var i = 0; i < args.length; i++) {
+      if (typeof args[i] !== 'number' || !Number.isInteger(args[i])) {
+        fail('‘범위’에는 정수를 넣어 주세요.', line, 'type');
+      }
+    }
+    var start = 0, stop = 0, step = 1;
+    if (args.length === 1) { stop = args[0]; }
+    else { start = args[0]; stop = args[1]; step = args.length > 2 ? args[2] : 1; }
+    return new Range(start, stop, step, line);
+  });
+
+  defBuiltin('input', function (it, args, kwargs, line) {
+    var prompt = args.length ? toStr(args[0]) : '';
+    if (typeof global.prompt !== 'function') fail('이 환경에서는 ‘입력’을 쓸 수 없습니다.', line, 'type');
+    var answer = global.prompt(prompt);
+    if (answer === null) fail('입력이 취소되었습니다.', line, 'value');
+    return String(answer);
+  });
+
+  defBuiltin('type', function (it, args, kwargs, line) {
+    checkArgs('자료형', args, 1, 1, line);
+    var names = { 'number': '숫자', 'string': '문자열', 'boolean': '참/거짓' };
+    if (args[0] === null) return '없음';
+    if (Array.isArray(args[0])) return '목록';
+    if (isRange(args[0])) return '범위';
+    return names[typeof args[0]] || '값';
+  });
+
+  /* ──────────────────────────────────────────────────────────
+     8. 바깥에 내보내기
+     ────────────────────────────────────────────────────────── */
+  function run(source, options) {
+    try {
+      return new Interp(source, options).run();
+    } catch (e) {
+      return {
+        ok: false,
+        output: '',
+        pythonCode: '',
+        lastValue: null,
+        hasLastValue: false,
+        error: { message: '실행기를 시작하지 못했습니다: ' + (e && e.message ? e.message : e), line: null }
+      };
+    }
+  }
+
+  global.Hanpy = {
+    version: VERSION,
+    translate: translate,
+    run: run,
+    HanpyError: HanpyError
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var codeEl = $('code'), outEl = $('out'), errEl = $('err'), retEl = $('ret');
+  var pyEl = $('pycode'), board = $('board'), gutter = $('gutter');
+  var statusEl = $('status'), savedEl = $('saved'), lineInfo = $('lineInfo');
+  var hintEl = $('pyhint');
+  var mask = $('mask'), exlist = $('exlist');
+
+  var KEY = 'hanpy-web-code-v1';
+  var PYKEY = 'hanpy-web-py';
+  var TYPED = 'hanpy-web-typed';
+
+  var STARTER = [
+    '# 한글로 써도 파이썬처럼 돌아갑니다',
+    '이름 = "여러분"',
+    '출력("안녕하세요,", 이름, "님!")',
+    '',
+    '반복 i 안에서 범위(1, 4):',
+    '    출력(i, "번째 한글 파이썬")'
+  ].join('\n');
+
+  var EXAMPLES = [
+    {
+      no: '2×9', name: '구구단', desc: '반복을 두 번 겹쳐 2단부터 9단까지',
+      code: [
+        '# 2단부터 9단까지',
+        '반복 단 안에서 범위(2, 10):',
+        '    출력(f"--- {단}단 ---")',
+        '    반복 곱 안에서 범위(1, 10):',
+        '        출력(f"{단} x {곱} = {단*곱}")',
+        '    출력()'
+      ].join('\n')
+    },
+    {
+      no: '千', name: '천자문 4자', desc: '목록을 네 글자씩 끊어서 보기',
+      code: [
+        '# 천자문을 네 글자씩',
+        '천자문 = ["하늘 천", "땅 지", "검을 현", "누를 황",',
+        '          "집 우", "집 주", "넓을 홍", "거칠 황"]',
+        '',
+        '반복 i 안에서 범위(0, 길이(천자문), 4):',
+        '    출력("  ".join(천자문[i:i+4]))'
+      ].join('\n')
+    },
+    {
+      no: '判', name: '점수 판정', desc: '만약 · 아니면만약으로 등급 매기기',
+      code: [
+        '# 점수마다 등급 매기기',
+        '점수들 = [95, 82, 71, 100, 64]',
+        '',
+        '반복 점수 안에서 점수들:',
+        '    만약 점수 >= 90:',
+        '        등급 = "수"',
+        '    아니면만약 점수 >= 80:',
+        '        등급 = "우"',
+        '    아니면만약 점수 >= 70:',
+        '        등급 = "미"',
+        '    아니면:',
+        '        등급 = "가"',
+        '    출력(f"{점수}점 → {등급}")',
+        '',
+        '출력("평균:", 합계(점수들) / 길이(점수들))'
+      ].join('\n')
+    },
+    {
+      no: 'Fn', name: '피보나치', desc: '함수와 되부름(재귀)',
+      code: [
+        '# 앞의 두 수를 더해 가는 수열',
+        '함수 피보나치(n):',
+        '    만약 n < 2:',
+        '        반환 n',
+        '    반환 피보나치(n - 1) + 피보나치(n - 2)',
+        '',
+        '결과 = [피보나치(i) 반복 i 안에서 범위(12)]',
+        '출력(결과)',
+        '출력("합:", 합계(결과))'
+      ].join('\n')
+    }
+  ];
+
+  var CHIPS = [
+    { t: '출력', fn: 1 }, { t: '만약' }, { t: '아니면' }, { t: '아니면만약' },
+    { t: '반복' }, { t: '동안' }, { t: '안에서' }, { t: '중단' }, { t: '계속' },
+    { t: '함수' }, { t: '반환' }, { t: '범위', fn: 1 }, { t: '길이', fn: 1 },
+    { t: '합계', fn: 1 }, { t: '최대', fn: 1 }, { t: '최소', fn: 1 }, { t: '정렬', fn: 1 },
+    { t: '그리고' }, { t: '또는' }, { t: '아님' }, { t: '참' }, { t: '거짓' }, { t: '없음' },
+    { t: 'f""', ins: 'f""', caret: 2, sep: 1 },
+    { t: '4칸', ins: '    ', sep: 1 },
+    { t: '# 주석', ins: '# ', sep: 1 }
+  ];
+
+  var GUIDE = [
+    ['만약·반복', [['만약', 'if'], ['아니면만약', 'elif'], ['아니면', 'else'], ['반복', 'for'], ['안에서', 'in'], ['동안', 'while'], ['중단', 'break'], ['계속', 'continue'], ['넘김', 'pass']]],
+    ['함수', [['함수', 'def'], ['반환', 'return']]],
+    ['값·논리', [['참', 'True'], ['거짓', 'False'], ['없음', 'None'], ['그리고', 'and'], ['또는', 'or'], ['아님', 'not']]],
+    ['내장 함수', [['출력', 'print'], ['범위', 'range'], ['길이', 'len'], ['합계', 'sum'], ['최대', 'max'], ['최소', 'min'], ['정렬', 'sorted'], ['정수', 'int'], ['실수', 'float'], ['문자열', 'str'], ['목록', 'list'], ['절대값', 'abs'], ['반올림', 'round'], ['입력', 'input']]]
+  ];
+
+  var running = false;
+  var pyTouched = false;
+  var savedTimer = null;
+  var pyTimer = null;
+  var lastRunCode = null;
+  var lastPyCode = '';
+
+  /* ── 시작 ────────────────────────────── */
+  function init() {
+    try {
+      var saved = localStorage.getItem(KEY);
+      codeEl.value = (typeof saved === 'string' && saved.length) ? saved : STARTER;
+    } catch (e) {
+      codeEl.value = STARTER;
+    }
+    buildChips();
+    buildExamples();
+    buildGuide();
+    updateGutter();
+    updateLine();
+    syncPySoon();
+
+    try {
+      if (sessionStorage.getItem(PYKEY) === '1') setPy(true);
+    } catch (e) { /* 저장을 못 해도 그대로 */ }
+  }
+
+  /* ── 낱말 칩 ─────────────────────────── */
+  function buildChips() {
+    CHIPS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (c.fn ? ' chip--fn' : '') + (c.sep ? ' chip--sep' : '');
+      b.textContent = c.t;
+      b.setAttribute('aria-label', c.t + ' 넣기');
+      b.addEventListener('click', function () {
+        if (c.fn) insert(c.t + '()', c.t.length + 1);
+        else if (c.ins !== undefined) insert(c.ins, c.caret);
+        else insert(c.t + ' ');
+      });
+      $('chips').appendChild(b);
+    });
+  }
+
+  /* ── 문법 카드 ───────────────────────── */
+  function buildGuide() {
+    var host = $('kwgroups');
+    GUIDE.forEach(function (g) {
+      var sec = document.createElement('div');
+      sec.className = 'kwgroup';
+      var h = document.createElement('h3');
+      h.textContent = g[0];
+      sec.appendChild(h);
+      var grid = document.createElement('div');
+      grid.className = 'kwgrid';
+      g[1].forEach(function (pair) {
+        var d = document.createElement('div');
+        d.className = 'kw';
+        var c = document.createElement('code');
+        c.textContent = pair[0];
+        var s = document.createElement('span');
+        s.textContent = pair[1];
+        d.appendChild(c);
+        d.appendChild(s);
+        grid.appendChild(d);
+      });
+      sec.appendChild(grid);
+      host.appendChild(sec);
+    });
+  }
+
+  /* ── 예제 ────────────────────────────── */
+  function buildExamples() {
+    EXAMPLES.forEach(function (ex, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ex';
+      b.setAttribute('data-example', String(idx));
+      var i = document.createElement('i');
+      i.textContent = ex.no;
+      var box = document.createElement('div');
+      var t = document.createElement('b');
+      t.textContent = ex.name;
+      var d = document.createElement('small');
+      d.textContent = ex.desc;
+      box.appendChild(t);
+      box.appendChild(d);
+      b.appendChild(i);
+      b.appendChild(box);
+      b.addEventListener('click', function () {
+        codeEl.value = ex.code;
+        persist();
+        updateGutter();
+        syncPySoon();
+        closeDrawer();
+        codeEl.focus();
+        try { codeEl.setSelectionRange(0, 0); } catch (e) { /* */ }
+        codeEl.scrollTop = 0;
+        run();
+      });
+      exlist.appendChild(b);
+    });
+  }
+
+  function openDrawer() {
+    mask.hidden = false;
+    var first = exlist.querySelector('.ex');
+    if (first) first.focus();
+  }
+  function closeDrawer() { mask.hidden = true; }
+
+  $('examples').addEventListener('click', openDrawer);
+  $('closeEx').addEventListener('click', closeDrawer);
+  mask.addEventListener('click', function (e) { if (e.target === mask) closeDrawer(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !mask.hidden) closeDrawer();
+  });
+
+  /* ── 입력 ────────────────────────────── */
+  function insert(text, caret) {
+    var v = codeEl.value;
+    var s = codeEl.selectionStart, e = codeEl.selectionEnd;
+    if (s == null) { s = v.length; e = v.length; }
+    codeEl.value = v.slice(0, s) + text + v.slice(e);
+    var pos = s + (caret == null ? text.length : caret);
+    codeEl.focus();
+    try { codeEl.setSelectionRange(pos, pos); } catch (err) { /* */ }
+    onEdit();
+  }
+
+  function onEdit() {
+    clearTimeout(savedTimer);
+    savedTimer = setTimeout(persist, 250);
+    updateGutter();
+    updateLine();
+    clearTimeout(pyTimer);
+    pyTimer = setTimeout(syncPy, 400);
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(KEY, codeEl.value);
+      savedEl.classList.add('on');
+      setTimeout(function () { savedEl.classList.remove('on'); }, 1100);
+    } catch (e) { /* 저장을 못 해도 실행은 된다 */ }
+  }
+
+  function updateGutter() {
+    var n = codeEl.value.split('\n').length;
+    if (gutter.childElementCount === n) return;
+    var html = '';
+    for (var i = 1; i <= n; i++) html += i + '<br>';
+    gutter.innerHTML = html;
+  }
+
+  function updateLine() {
+    var pos = codeEl.selectionStart || 0;
+    var line = codeEl.value.slice(0, pos).split('\n').length;
+    lineInfo.textContent = line + '번째 줄';
+  }
+
+  function gotoLine(n) {
+    var lines = codeEl.value.split('\n');
+    var pos = 0;
+    for (var i = 0; i < n - 1 && i < lines.length; i++) pos += lines[i].length + 1;
+    var end = pos + (lines[n - 1] || '').length;
+    codeEl.focus();
+    try { codeEl.setSelectionRange(pos, end); } catch (e) { /* */ }
+    var lh = parseFloat(getComputedStyle(codeEl).lineHeight) || 26;
+    codeEl.scrollTop = Math.max(0, (n - 1) * lh - codeEl.clientHeight / 3);
+    updateLine();
+  }
+
+  codeEl.addEventListener('input', onEdit);
+  codeEl.addEventListener('click', updateLine);
+  codeEl.addEventListener('keyup', updateLine);
+  codeEl.addEventListener('select', updateLine);
+  codeEl.addEventListener('scroll', function () {
+    gutter.style.transform = 'translateY(' + (-codeEl.scrollTop) + 'px)';
+  });
+
+  codeEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      insert('    ');
+      return;
+    }
+    if (e.key === 'Enter' && !e.isComposing) {
+      var v = codeEl.value, s = codeEl.selectionStart;
+      if (s == null) return;
+      var lineStart = v.lastIndexOf('\n', s - 1) + 1;
+      var line = v.slice(lineStart, s);
+      var m = line.match(/^[ \t]*/);
+      var indent = m ? m[0] : '';
+      var add = indent;
+      if (/:\s*$/.test(line)) add = indent + '    ';
+      if (add) {
+        e.preventDefault();
+        insert('\n' + add);
+      }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      run();
+    }
+  });
+
+  /* ── 실행 ────────────────────────────── */
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+  }
+
+  function run() {
+    if (running) return;
+    running = true;
+    $('run').disabled = true;
+    setStatus('실행 중…');
+    errEl.hidden = true;
+    retEl.hidden = true;
+    persist();
+
+    setTimeout(function () {
+      var res;
+      try {
+        res = window.Hanpy.run(codeEl.value, { timeLimit: 3000 });
+      } catch (e) {
+        res = { ok: false, output: '', pythonCode: '', error: { message: '실행을 시작하지 못했습니다: ' + e.message, line: null } };
+      }
+      render(res);
+      running = false;
+      $('run').disabled = false;
+    }, 30);
+  }
+
+  function render(res) {
+    lastRunCode = codeEl.value;
+    lastPyCode = res.pythonCode || '';
+    var startEl = $('start');
+    if (startEl) startEl.hidden = true;
+
+    var text = res.output || '';
+    if (text) {
+      outEl.classList.remove('ph');
+      outEl.textContent = text.replace(/\n$/, '');
+    } else {
+      outEl.textContent = res.error ? '' : '(출력한 내용이 없습니다)';
+      outEl.classList.toggle('ph', !res.error);
+    }
+
+    errEl.hidden = true;
+    errEl.innerHTML = '';
+    retEl.hidden = true;
+
+    if (res.error) {
+      errEl.hidden = false;
+      var head = document.createElement('div');
+      head.className = 'err__head';
+      if (res.error.line) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'err__line';
+        b.textContent = res.error.line + '번째 줄';
+        b.title = '이 줄로 이동';
+        b.addEventListener('click', function () { gotoLine(res.error.line); });
+        head.appendChild(b);
+      }
+      var mark = document.createElement('span');
+      mark.textContent = '고쳐 보세요';
+      head.appendChild(mark);
+      var msg = document.createElement('div');
+      msg.className = 'err__msg';
+      msg.textContent = res.error.message;
+      errEl.appendChild(head);
+      errEl.appendChild(msg);
+      setStatus(res.output ? '일부 오류' : '오류', 'bad');
+    } else {
+      setStatus(res.output ? '완료' : '완료 (출력 없음)', 'ok');
+    }
+
+    if (res.hasLastValue) {
+      retEl.hidden = false;
+      retEl.textContent = '→ ' + res.lastValue;
+    }
+
+    hintEl.hidden = board.hidden === false || !!res.error;
+
+    if (board.hidden === false) showPy(lastPyCode);
+    else if (!pyTouched && window.innerWidth >= 940) { setPy(true); showPy(lastPyCode); }
+
+    if (window.innerWidth < 940) {
+      var box = outEl.getBoundingClientRect();
+      if (box.top > window.innerHeight - 80) {
+        outEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  /* ── 파이썬 보기 ─────────────────────── */
+  function showPy(text) {
+    var t = (text || '').replace(/\s+$/, '');
+    pyEl.textContent = t || '(아직 바뀐 코드가 없습니다)';
+  }
+
+  function setPy(on) {
+    board.hidden = !on;
+    if (on) hintEl.hidden = true;
+    $('py').setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) {
+      if (lastRunCode === codeEl.value && lastPyCode) showPy(lastPyCode);
+      else syncPy();
+    }
+    try { sessionStorage.setItem(PYKEY, on ? '1' : '0'); } catch (e) { /* */ }
+  }
+
+  $('py').addEventListener('click', function () {
+    pyTouched = true;
+    setPy(board.hidden);
+  });
+
+  hintEl.addEventListener('click', function () {
+    pyTouched = true;
+    setPy(true);
+    board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  function syncPySoon() {
+    clearTimeout(pyTimer);
+    pyTimer = setTimeout(syncPy, 200);
+  }
+
+  function syncPy() {
+    if (board.hidden) return;
+    var code = codeEl.value;
+    if (!code.trim()) { showPy(''); return; }
+    try {
+      showPy(window.Hanpy.translate(code));
+    } catch (e) {
+      showPy('⚠ ' + e.message);
+    }
+  }
+
+  /* ── 지우기 (한 번 더 누르면) ─────────── */
+  var armed = false, armTimer = null;
+  $('clear').addEventListener('click', function () {
+    if (!armed) {
+      armed = true;
+      this.textContent = '정말 지울까요?';
+      armTimer = setTimeout(function () {
+        armed = false;
+        $('clear').textContent = '지우기';
+      }, 3000);
+      return;
+    }
+    clearTimeout(armTimer);
+    armed = false;
+    this.textContent = '지우기';
+    codeEl.value = '';
+    persist();
+    codeEl.focus();
+    outEl.textContent = '실행을 누르면 결과가 여기에 나옵니다.';
+    outEl.classList.add('ph');
+    errEl.hidden = true;
+    retEl.hidden = true;
+    setStatus('준비');
+    lastRunCode = null;
+    lastPyCode = '';
+    hintEl.hidden = true;
+    updateGutter();
+    updateLine();
+    if (!board.hidden) showPy('');
+  });
+
+  $('run').addEventListener('click', run);
+
+  init();
+})();
+</script>
+</body>
+</html>
